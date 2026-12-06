@@ -96,9 +96,6 @@
     "bg_alt": "Escudo do Talleres, time do Estanislao",
     "players_alt": "Jogadores do Talleres"
   },
-  "weather": {
-    "icon_alt": "Ícone do clima atual"
-  },
   "certificate": {
     "label": "Certificado de Full Stack Developer da Soy Henry",
     "image_alt": "Certificado de programador"

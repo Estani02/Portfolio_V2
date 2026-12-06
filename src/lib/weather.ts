@@ -6,13 +6,12 @@ export interface Weather {
   country: string
   temp: number
   description: string
-  icon: string
   isDaytime: boolean
 }
 
 interface OpenWeatherResponse {
   name: string
-  weather: { description: string; icon: string }[]
+  weather: { description: string }[]
   main: { temp: number }
   sys: { country: string; sunrise: number; sunset: number }
 }
@@ -52,7 +51,6 @@ export async function getWeather(locale: Locale): Promise<Weather | null> {
       country: data.sys.country,
       temp: Math.round(data.main.temp),
       description: data.weather[0]?.description ?? '',
-      icon: data.weather[0]?.icon ?? '01d',
       isDaytime: now >= data.sys.sunrise * 1000 && now < data.sys.sunset * 1000,
     }
   } catch (error) {

@@ -1,7 +1,5 @@
 import type { Locale } from '@/i18n/routing'
 
-import Image from 'next/image'
-import { getTranslations } from 'next-intl/server'
 import { LuMapPin } from 'react-icons/lu'
 
 import Moon from '@/assets/weatherMoon/Moon'
@@ -34,7 +32,7 @@ export default async function WeatherTile({
   className?: string
   delay?: number
 }) {
-  const [weather, t] = await Promise.all([getWeather(locale), getTranslations('weather')])
+  const weather = await getWeather(locale)
   const isDaytime = weather?.isDaytime ?? isDaytimeInCordoba()
 
   return (
@@ -57,18 +55,8 @@ export default async function WeatherTile({
       </div>
       {weather ? (
         <div>
-          <div className="flex items-end gap-1">
-            <p className="text-5xl font-bold leading-none xl:text-6xl">{weather.temp}°</p>
-            <Image
-              alt={t('icon_alt')}
-              className="-mb-2 hidden size-12 xl:block"
-              draggable={false}
-              height={100}
-              src={`https://openweathermap.org/img/wn/${weather.icon}@2x.png`}
-              width={100}
-            />
-          </div>
-          <p className="mt-1 truncate text-xs capitalize text-white/70 sm:text-sm">
+          <p className="text-5xl font-bold leading-none xl:text-6xl">{weather.temp}°</p>
+          <p className="mt-1 truncate text-xs text-white/70 first-letter:uppercase sm:text-sm">
             {weather.description}
           </p>
           <Clock className="text-sm text-white/70" />

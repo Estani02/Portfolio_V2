@@ -96,9 +96,6 @@
     "bg_alt": "Talleres crest, Estanislao's team",
     "players_alt": "Talleres players"
   },
-  "weather": {
-    "icon_alt": "Current weather icon"
-  },
   "certificate": {
     "label": "Soy Henry Full Stack Developer certificate",
     "image_alt": "Programmer certificate"

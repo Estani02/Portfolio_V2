@@ -9,6 +9,7 @@ import ContactTile from '@/components/bento/ContactTile'
 import ExperienceTile from '@/components/bento/ExperienceTile'
 import IntroTile from '@/components/bento/IntroTile'
 import ProjectTile from '@/components/bento/ProjectTile'
+import { RideMap } from '@/components/bento/RideMap'
 import SettingsTile from '@/components/bento/SettingsTile'
 import SpotifyTile from '@/components/bento/SpotifyTile'
 import StackTile from '@/components/bento/StackTile'
@@ -72,7 +73,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         id="about"
       >
         <IntroTile className={LAYOUT.intro} />
-        <ProjectTile className={LAYOUT.viajaya} delay={0.08} project={viajaya} variant="wide" />
+        <ProjectTile
+          className={LAYOUT.viajaya}
+          delay={0.08}
+          project={viajaya}
+          variant="wide"
+          visual={<RideMap accent={viajaya.accent} />}
+        />
         <ExperienceTile className={LAYOUT.experience} delay={0.16} />
         <ProjectTile className={LAYOUT.wayla} delay={0.24} project={wayla} variant="tall" />
         <ContactTile className={LAYOUT.contact} delay={0.12} />

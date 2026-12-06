@@ -84,6 +84,7 @@ Están todas en [`.env.example`](.env.example). Ninguna es obligatoria: si falta
 
 - **Spotify:** si la tarjeta dice "Sin señal de Spotify", el `SPOTIFY_REFRESH_TOKEN` probablemente expiró o fue revocado. Hay que generar uno nuevo con el flujo _Authorization Code_ de Spotify (scope `user-read-recently-played`) y actualizarlo en Vercel. La vista previa de 30 s sale de Deezer (Spotify ya no la da): `/api/preview/<isrc>` busca el mismo tema por ISRC y redirige al audio.
 - **Proyectos:** están en [`src/data/projects.ts`](src/data/projects.ts) (antes se leían de Firestore). Las capturas van en `src/assets/images/projects` y los textos de cada idioma en `messages/*.json`, dentro de `projects.items`.
+- **Mapa de ViajáYa:** las calles son del centro de Córdoba y salen de OpenStreetMap (© OpenStreetMap contributors, licencia ODbL; la tarjeta muestra la atribución). Están en [`src/data/cordoba-map.json`](src/data/cordoba-map.json); para regenerarlo o cambiar la zona (`BBOX`) se corre `node scripts/build-cordoba-map.mjs`.
 
 ## 📊 Google Analytics
 
@@ -102,6 +103,7 @@ Los eventos se declaran en el HTML con `data-track` y cada `data-track-*` pasa a
 | `spotify_open`     | Abrir la canción en Spotify             |                                                 |
 | `spotify_preview`  | Play / pausa de la vista previa         | `action`                                        |
 | `certificate_open` | Certificado de Henry                    |                                                 |
+| `bookflow_charge`  | Cobrar en la caja de Bookflow           | `items` (cantidad de productos)                 |
 
 Para medir conversiones, marcar `contact_click` (y si se quiere `project_visit`) como **evento clave** en GA (_Administrar → Eventos_). Para filtrar por `method`, `location` o `project` en los informes hay que crearlos como **dimensiones personalizadas** con alcance de evento.
 

@@ -5,3 +5,5 @@ pnpm-lock.yaml
 *.png
 *.jpg
 *.pdf
+# Lo genera scripts/build-cordoba-map.mjs, compacto a propósito
+src/data/cordoba-map.json

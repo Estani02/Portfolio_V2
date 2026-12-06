@@ -72,74 +72,78 @@ function FeaturedProject({
   const host = project.url ? new URL(project.url).hostname : ''
 
   return (
-    <motion.article
-      className="tile relative grid items-center gap-6 overflow-hidden rounded-3xl border border-white/10 bg-black/30 p-4 backdrop-blur-sm md:p-8 xl:grid-cols-2 xl:gap-12 xl:p-10"
-      initial={{ opacity: 0, y: 60 }}
-      transition={{ type: 'spring', stiffness: 70, damping: 18 }}
-      viewport={{ once: true, amount: 0.2 }}
-      whileInView={{ opacity: 1, y: 0 }}
-    >
-      {/* Brillo del color de la marca detrás de la captura */}
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute -top-1/3 -z-10 size-[520px] rounded-full opacity-30 blur-3xl ${
-          reversed ? '-right-40' : '-left-40'
-        }`}
-        style={{ backgroundColor: project.accent }}
-      />
+    // El id va en un contenedor quieto: si fuera en el artículo animado, el salto desde
+    // /projects#id se calcularía con el artículo todavía corrido 60px hacia abajo
+    <div className="scroll-mt-8" id={project.id}>
+      <motion.article
+        className="tile relative grid items-center gap-6 overflow-hidden rounded-3xl border border-white/10 bg-black/30 p-4 backdrop-blur-sm md:p-8 xl:grid-cols-2 xl:gap-12 xl:p-10"
+        initial={{ opacity: 0, y: 60 }}
+        transition={{ type: 'spring', stiffness: 70, damping: 18 }}
+        viewport={{ once: true, amount: 0.2 }}
+        whileInView={{ opacity: 1, y: 0 }}
+      >
+        {/* Brillo del color de la marca detrás de la captura */}
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute -top-1/3 -z-10 size-[520px] rounded-full opacity-30 blur-3xl ${
+            reversed ? '-right-40' : '-left-40'
+          }`}
+          style={{ backgroundColor: project.accent }}
+        />
 
-      {project.image ? (
-        <Parallax className={reversed ? 'xl:order-2' : ''} distance={50}>
-          <a
-            aria-label={t('visit', { name: project.name })}
-            className="group block overflow-hidden rounded-xl border border-white/15 bg-black shadow-2xl shadow-black/50"
-            href={project.url}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div aria-hidden className="flex items-center gap-1.5 bg-[#16161a] px-3 py-2">
-              <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-              <span className="size-2.5 rounded-full bg-[#febc2e]" />
-              <span className="size-2.5 rounded-full bg-[#28c840]" />
-              <span className="ml-3 truncate rounded-md bg-white/10 px-3 py-0.5 text-[11px] text-white/60">
-                {host}
-              </span>
-            </div>
-            <div className="overflow-hidden">
-              <Image
-                priority
-                alt={t('image_alt', { name: project.name })}
-                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                placeholder="blur"
-                sizes="(min-width: 1280px) 45vw, 100vw"
-                src={project.image}
-              />
-            </div>
-          </a>
-        </Parallax>
-      ) : null}
-
-      <div className="flex flex-col gap-4 md:gap-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-white/60">
-          {period(project, t)} · {t(`items.${project.id}.role`)}
-        </p>
-        <h3 className="text-4xl font-bold md:text-5xl">{project.name}</h3>
-        <p className="text-white/80 md:text-lg">{t(`items.${project.id}.description`)}</p>
-        <StackList stack={project.stack} />
-        {project.url ? (
-          <a
-            className="mt-2 flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-lg transition hover:brightness-110 md:text-base"
-            href={project.url}
-            rel="noopener noreferrer"
-            style={{ backgroundColor: project.accent }}
-            target="_blank"
-          >
-            {t('visit', { name: project.name })}
-            <MdOpenInNew aria-hidden />
-          </a>
+        {project.image ? (
+          <Parallax className={reversed ? 'xl:order-2' : ''} distance={50}>
+            <a
+              aria-label={t('visit', { name: project.name })}
+              className="group block overflow-hidden rounded-xl border border-white/15 bg-black shadow-2xl shadow-black/50"
+              href={project.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <div aria-hidden className="flex items-center gap-1.5 bg-[#16161a] px-3 py-2">
+                <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+                <span className="size-2.5 rounded-full bg-[#febc2e]" />
+                <span className="size-2.5 rounded-full bg-[#28c840]" />
+                <span className="ml-3 truncate rounded-md bg-white/10 px-3 py-0.5 text-[11px] text-white/60">
+                  {host}
+                </span>
+              </div>
+              <div className="overflow-hidden">
+                <Image
+                  priority
+                  alt={t('image_alt', { name: project.name })}
+                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  placeholder="blur"
+                  sizes="(min-width: 1280px) 45vw, 100vw"
+                  src={project.image}
+                />
+              </div>
+            </a>
+          </Parallax>
         ) : null}
-      </div>
-    </motion.article>
+
+        <div className="flex flex-col gap-4 md:gap-5">
+          <p className="text-xs font-bold uppercase tracking-widest text-white/60">
+            {period(project, t)} · {t(`items.${project.id}.role`)}
+          </p>
+          <h3 className="text-4xl font-bold md:text-5xl">{project.name}</h3>
+          <p className="text-white/80 md:text-lg">{t(`items.${project.id}.description`)}</p>
+          <StackList stack={project.stack} />
+          {project.url ? (
+            <a
+              className="mt-2 flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-lg transition hover:brightness-110 md:text-base"
+              href={project.url}
+              rel="noopener noreferrer"
+              style={{ backgroundColor: project.accent }}
+              target="_blank"
+            >
+              {t('visit', { name: project.name })}
+              <MdOpenInNew aria-hidden />
+            </a>
+          ) : null}
+        </div>
+      </motion.article>
+    </div>
   )
 }
 

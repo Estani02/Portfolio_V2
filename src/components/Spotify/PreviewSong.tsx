@@ -37,7 +37,7 @@ export function PreviewSong({
   }
 
   return (
-    <div className="flex w-fit flex-row items-center pt-1 md:py-4">
+    <div className="flex w-fit flex-row items-center pt-2">
       {song ? (
         <audio
           ref={audioRef}
@@ -49,15 +49,15 @@ export function PreviewSong({
       ) : null}
       <button
         aria-label={isPlaying ? labels.pause : labels.play}
-        className="flex size-[30px] items-center justify-center rounded-full bg-[#1ed760] transition active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 md:size-10"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#1ed760] transition active:scale-90 disabled:cursor-not-allowed disabled:opacity-40"
         disabled={!song}
         type="button"
         onClick={() => void togglePlay()}
       >
         {isPlaying ? (
-          <BsPauseFill aria-hidden className="size-4 text-black md:size-6" />
+          <BsPauseFill aria-hidden className="size-4 text-black" />
         ) : (
-          <BsPlayFill aria-hidden className="size-4 text-black md:size-6" />
+          <BsPlayFill aria-hidden className="size-4 text-black" />
         )}
       </button>
       <SongWaves playing={isPlaying} />

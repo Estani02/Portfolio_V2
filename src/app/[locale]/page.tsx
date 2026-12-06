@@ -1,72 +1,85 @@
 import type { Locale } from '@/i18n/routing'
 
 import { setRequestLocale } from 'next-intl/server'
-import * as motion from 'motion/react-client'
 
-import Header from '@/components/Header'
-import MeetCard from '@/components/MeetCard'
-import CertificateCard from '@/components/CertificateCard'
-import SpotifyCard from '@/components/Spotify/SpotifyCard'
-import WeatherCard from '@/components/Weather/WeatherCard'
-import AboutMe from '@/components/AboutMe'
-import LinkedinCard from '@/components/LinkedinCard'
-import EmailCard from '@/components/EmailCard'
-import GitHubCard from '@/components/GitHubCard'
-import ProjectsCard from '@/components/ProjectsCard'
-import ThemesCard from '@/components/ThemesCard'
-import LanguageCard from '@/components/LanguageCard'
-import SkillsCard from '@/components/SkillsCard'
-import FootballCard from '@/components/FootballCard'
-import ExperienceCard from '@/components/ExperienceCard'
-import PositionCard from '@/components/PositionCard'
+import AboutTile from '@/components/bento/AboutTile'
+import CertificateTile from '@/components/bento/CertificateTile'
+import ContactTile from '@/components/bento/ContactTile'
+import ExperienceTile from '@/components/bento/ExperienceTile'
+import FootballTile from '@/components/bento/FootballTile'
+import IntroTile from '@/components/bento/IntroTile'
+import ProjectTile from '@/components/bento/ProjectTile'
+import SettingsTile from '@/components/bento/SettingsTile'
+import SpotifyTile from '@/components/bento/SpotifyTile'
+import StackTile from '@/components/bento/StackTile'
+import WeatherTile from '@/components/bento/WeatherTile'
 import { SpotlightGrid } from '@/components/motion/SpotlightGrid'
-import { enter } from '@/components/motion/tile'
+import { PROJECTS } from '@/data/projects'
 
 // La página se regenera en segundo plano como mucho una vez por minuto (Spotify).
 // El clima y el fútbol tienen su propia caché más larga.
 export const revalidate = 60
+
+/*
+  Tamaño y lugar de cada tarjeta. El orden del HTML es el orden en mobile (2 columnas);
+  desde lg la grilla es de 4 columnas x 5 filas y cada tarjeta tiene su posición fija:
+
+    ┌─────────────┬─────────────┐
+    │ intro       │ viajaya     │
+    │             ├──────┬──────┤
+    │             │ exp  │ wayla│
+    ├──────┬──────┼──────┤      │
+    │ about│ stack│ spot │      │
+    │      │      ├──────┼──────┤
+    │      │      │ clima│ cont.│
+    ├──────┴──────┼──────┼──────┤
+    │ talleres    │ henry│ pref.│
+    └─────────────┴──────┴──────┘
+*/
+const LAYOUT = {
+  intro: 'col-span-2 min-h-[26rem] lg:min-h-0 lg:col-start-1 lg:row-start-1 lg:row-span-2',
+  viajaya:
+    'col-span-2 aspect-[16/11] sm:aspect-[16/8] lg:aspect-auto lg:col-start-3 lg:row-start-1',
+  experience: 'aspect-square lg:aspect-auto lg:col-start-3 lg:row-start-2',
+  wayla: 'row-span-2 lg:col-start-4 lg:row-start-2',
+  contact: 'aspect-square lg:aspect-auto lg:col-start-4 lg:row-start-4',
+  about: 'col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-3 lg:row-span-2',
+  stack: 'col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-3 lg:row-span-2',
+  spotify: 'col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-3',
+  weather: 'aspect-square lg:aspect-auto lg:col-start-3 lg:row-start-4',
+  settings: 'aspect-square lg:aspect-auto lg:col-start-4 lg:row-start-5',
+  football: 'col-span-2 min-h-56 lg:min-h-0 lg:col-start-1 lg:row-start-5',
+  certificate: 'col-span-2 min-h-48 lg:min-h-0 lg:col-span-1 lg:col-start-3 lg:row-start-5',
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: Locale }
 
   setRequestLocale(locale)
 
+  const [viajaya, wayla] = PROJECTS.filter((project) => project.featured)
+
   return (
-    <main className="relative mx-4 my-5 flex flex-col gap-20 sm:mx-5 xl:m-[50px]">
-      <p className="absolute right-0 top-0 text-xs text-white/50 md:text-sm">BETA</p>
-      <Header />
-      {/*
-        Mobile: 2 columnas · Tablet: 3 columnas · Escritorio (xl): grilla 4x5 con posiciones fijas.
-        El orden del HTML es el orden en mobile; en xl cada tarjeta se ubica con col-start/row-start.
-      */}
+    <main className="relative mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      <p className="absolute right-5 top-1 text-[10px] text-white/40 sm:right-7 lg:right-9 lg:top-3">
+        BETA
+      </p>
       <SpotlightGrid
-        className="grid w-full scroll-mt-5 grid-flow-row-dense grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4 xl:grid-rows-5 xl:gap-8"
+        className="grid grid-flow-row-dense grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-[repeat(5,200px)] xl:grid-rows-[repeat(5,224px)]"
         id="about"
       >
-        <motion.div
-          data-reveal
-          className="col-span-2 flex items-end justify-center xl:col-start-2 xl:row-start-1"
-          {...enter(0.06)}
-        >
-          <SpotifyCard />
-        </motion.div>
-        <ThemesCard />
-        <LanguageCard />
-        <AboutMe />
-        <LinkedinCard />
-        <GitHubCard />
-        {/* En xl el mail y la reunión van apilados en una misma celda; en mobile son dos tarjetas */}
-        <div className="contents xl:col-start-2 xl:row-start-3 xl:grid xl:max-h-[333px] xl:grid-rows-2 xl:gap-5">
-          <EmailCard />
-          <MeetCard />
-        </div>
-        <ProjectsCard />
-        <WeatherCard locale={locale} />
-        <ExperienceCard />
-        <PositionCard />
-        <SkillsCard />
-        <FootballCard locale={locale} />
-        <CertificateCard />
+        <IntroTile className={LAYOUT.intro} />
+        <ProjectTile className={LAYOUT.viajaya} delay={0.08} project={viajaya} variant="wide" />
+        <ExperienceTile className={LAYOUT.experience} delay={0.16} />
+        <ProjectTile className={LAYOUT.wayla} delay={0.24} project={wayla} variant="tall" />
+        <ContactTile className={LAYOUT.contact} delay={0.12} />
+        <AboutTile className={LAYOUT.about} />
+        <StackTile className={LAYOUT.stack} delay={0.06} />
+        <SpotifyTile className={LAYOUT.spotify} delay={0.12} />
+        <WeatherTile className={LAYOUT.weather} delay={0.06} locale={locale} />
+        <SettingsTile className={LAYOUT.settings} delay={0.18} />
+        <FootballTile className={LAYOUT.football} locale={locale} />
+        <CertificateTile className={LAYOUT.certificate} delay={0.12} />
       </SpotlightGrid>
     </main>
   )

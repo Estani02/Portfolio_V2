@@ -34,10 +34,13 @@ import {
   SiTypescript,
   SiVite,
 } from 'react-icons/si'
+import { LuLayers } from 'react-icons/lu'
 import { TbBrandReactNative } from 'react-icons/tb'
 import { VscVscode } from 'react-icons/vsc'
 
-import { enter } from './motion/tile'
+import { enter } from '@/components/motion/tile'
+
+import { TileLabel } from './Tile'
 
 interface Skill {
   name: string
@@ -95,8 +98,16 @@ const ORDER = Object.keys(CATEGORIES) as Category[]
 // Cada cuánto pasa sola a la siguiente categoría (se frena con el mouse encima o con el foco adentro)
 const ROTATE_MS = 4500
 
-function SkillsCard() {
+/** El stack por categoría; pasa sola a la siguiente mientras está en pantalla */
+export default function StackTile({
+  className = '',
+  delay = 0,
+}: {
+  className?: string
+  delay?: number
+}) {
   const t = useTranslations('skills')
+  const tb = useTranslations('bento')
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.5 })
   const reduceMotion = useReducedMotion()
@@ -117,17 +128,22 @@ function SkillsCard() {
     <motion.div
       ref={ref}
       aria-label={t('label')}
-      className="tile relative col-span-2 flex h-full flex-col gap-3 rounded-2xl bg-gradient-to-tl from-[#cc2b5e]/30 to-[#753a88]/30 p-4 shadow-2xl shadow-[#cc2b5e]/30 md:col-span-1 xl:col-start-1 xl:row-start-4"
+      className={`tile card flex flex-col gap-4 p-4 sm:p-5 ${className}`}
       role="region"
       onBlur={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
-      {...enter(0)}
+      {...enter(delay)}
     >
       <div
+        aria-hidden
+        className="pointer-events-none absolute -left-16 -top-16 -z-10 size-56 rounded-full bg-[#cc2b5e]/25 blur-3xl"
+      />
+      <TileLabel icon={LuLayers}>{tb('stack')}</TileLabel>
+      <div
         aria-label={t('label')}
-        className="grid grid-cols-4 gap-1 text-xs font-bold md:grid-cols-2"
+        className="grid grid-cols-4 gap-1 rounded-full bg-black/25 p-1 text-xs font-bold lg:grid-cols-2 lg:rounded-2xl"
         role="tablist"
       >
         {ORDER.map((category) => (
@@ -135,7 +151,7 @@ function SkillsCard() {
             key={category}
             aria-controls="skills-panel"
             aria-selected={category === active}
-            className={`relative truncate rounded-full px-2 py-1 transition-colors ${
+            className={`relative truncate rounded-full px-2 py-1.5 transition-colors ${
               category === active ? 'text-white' : 'text-white/60 hover:text-white'
             }`}
             id={`skills-tab-${category}`}
@@ -145,7 +161,7 @@ function SkillsCard() {
           >
             {category === active ? (
               <motion.span
-                className="absolute inset-0 rounded-full bg-white/20"
+                className="absolute inset-0 rounded-full bg-white/15"
                 layoutId="skills-active-tab"
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
               />
@@ -165,7 +181,7 @@ function SkillsCard() {
           <motion.ul
             key={active}
             animate="show"
-            className="grid w-full grid-cols-4 gap-x-1 gap-y-3 sm:grid-cols-5 md:grid-cols-3 xl:grid-cols-4"
+            className="grid w-full grid-cols-4 gap-x-1 gap-y-4 sm:grid-cols-8 lg:grid-cols-3"
             exit="hide"
             initial="hide"
             variants={{
@@ -188,7 +204,7 @@ function SkillsCard() {
                   },
                 }}
               >
-                <span className="grid size-10 place-items-center rounded-xl bg-black/30 shadow-inner xl:size-11">
+                <span className="grid size-11 place-items-center rounded-2xl bg-black/30 ring-1 ring-white/10 xl:size-12">
                   <Icon aria-hidden className="size-6" style={{ color }} />
                 </span>
                 <span className="w-full truncate text-center text-[10px] text-white/80 md:text-[11px]">
@@ -202,5 +218,3 @@ function SkillsCard() {
     </motion.div>
   )
 }
-
-export default SkillsCard

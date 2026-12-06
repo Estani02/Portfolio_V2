@@ -29,23 +29,3 @@ export function Parallax({
     </motion.div>
   )
 }
-
-/** El contenido del header se aleja (sube, se achica y se desvanece) a medida que se scrollea */
-export function HeroExit({ children, className }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [0, -140])
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.92])
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
-
-  return (
-    <motion.div
-      ref={ref}
-      className={className}
-      style={reduceMotion ? undefined : { y, scale, opacity }}
-    >
-      {children}
-    </motion.div>
-  )
-}

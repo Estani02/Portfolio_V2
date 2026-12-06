@@ -29,7 +29,7 @@ export function Marquee({ text, link }: { text: string; link: string }) {
   }, [text])
 
   return (
-    <div ref={containerRef} className="relative w-full overflow-hidden py-2 md:py-3">
+    <div ref={containerRef} className="relative w-full overflow-hidden py-1">
       <a
         ref={textRef}
         className={`link inline-block whitespace-nowrap text-sm font-bold text-white md:text-base ${

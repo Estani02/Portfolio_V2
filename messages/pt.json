@@ -8,8 +8,20 @@
     "tagline": "Construo produtos web, mobile e backend em tempo real.",
     "current": "Software Engineer na Global Think",
     "cta_projects": "Ver projetos",
-    "cta_contact": "Vamos conversar",
-    "scroll": "Ir para a seção sobre mim"
+    "cta_contact": "Vamos conversar"
+  },
+  "bento": {
+    "about": "Sobre mim",
+    "stack": "Stack",
+    "contact": "Contato",
+    "settings": "Preferências",
+    "featured": "Destaque",
+    "experience": "Experiência",
+    "years": "anos construindo software",
+    "now_at": "Hoje na",
+    "education": "Formação",
+    "schedule": "Agenda",
+    "open_project": "Ver {name} em projetos"
   },
   "about": {
     "products": "Construo produtos de ponta a ponta: web, mobile e backend",
@@ -20,8 +32,6 @@
   },
   "projects": {
     "title": "Projetos",
-    "p_1": "Mobilidade, assistência veicular, HR tech e investimentos.",
-    "p_2": "Produtos reais, em produção.",
     "subtitle": "Produtos reais em que trabalhei, do frontend ao backend.",
     "featured": "Destaques",
     "more": "Mais projetos",
@@ -33,22 +43,27 @@
     "items": {
       "viajaya": {
         "role": "Software Engineer · Global Think",
+        "short": "Mobilidade urbana e corporativa em tempo real.",
         "description": "App de mobilidade urbana e corporativa feito em Córdoba. Trabalho com rastreamento ao vivo, atribuição dinâmica de corridas e mensagens em tempo real, mantendo passageiros, motoristas e operadores sincronizados com WebSockets e geolocalização."
       },
       "wayla": {
         "role": "Software Engineer · Global Think",
+        "short": "Assistência veicular 24/7 com acompanhamento ao vivo.",
         "description": "Plataforma de assistência veicular 24/7: guincho, mecânica leve, bateria e combustível. Desenvolvo o dispatch das assistências e o acompanhamento em tempo real, desde o pedido de ajuda do usuário até o prestador concluir o serviço."
       },
       "magnetohr": {
         "role": "Lead Frontend Developer · Roots",
+        "short": "Rede profissional com IA e habilidades verificadas em NFTs.",
         "description": "Rede social profissional que combina IA e blockchain: as habilidades verificadas são representadas por NFTs. Liderei o frontend (arquitetura, code review e mentoria) e construí a Claim Page com Wagmi e Viem e a landing institucional."
       },
       "iquo": {
         "role": "Full Stack Developer · Minery Report",
+        "short": "Gestão de investimentos imobiliários.",
         "description": "Aplicação interna para gerenciar investimentos em projetos imobiliários da Iquo, empresa com mais de 30 anos no setor. Implementei autenticação com JWT, integrações com APIs de análise de mercado e uma interface dinâmica e responsiva."
       },
       "aginpro": {
         "role": "Frontend Developer · Roots",
+        "short": "Gestão de direitos fonográficos.",
         "description": "Aplicação interna para administrar direitos fonográficos e licenças de conteúdo musical. Construí componentes reutilizáveis e uma interface responsiva, com Redux para gerenciar estados complexos."
       }
     }
@@ -73,9 +88,6 @@
   "languages": {
     "label": "Idioma"
   },
-  "exp": {
-    "title": "ANOS DE EXPERIÊNCIA"
-  },
   "football": {
     "next_match": "Próximo jogo do Talleres",
     "last_match": "Último jogo",
@@ -86,10 +98,6 @@
   },
   "weather": {
     "icon_alt": "Ícone do clima atual"
-  },
-  "position": {
-    "title": "POSIÇÃO ATUAL",
-    "subtitle": "Software Engineer"
   },
   "certificate": {
     "label": "Certificado de Full Stack Developer da Soy Henry",

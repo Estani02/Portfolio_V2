@@ -16,9 +16,10 @@ const config: Config = {
           from: { opacity: '0', transform: 'translateY(100px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        // Usa `translate` (y no `transform`) para no pisar el transform que maneja Motion en el hover
         rise: {
-          from: { opacity: '0', transform: 'translateY(16px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
+          from: { opacity: '0', translate: '0 24px' },
+          to: { opacity: '1', translate: '0 0' },
         },
       },
       animation: {

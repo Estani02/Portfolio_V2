@@ -10,7 +10,7 @@ const formatter = new Intl.DateTimeFormat('es-AR', {
 })
 
 // Hora actual de Córdoba. Se calcula solo en el navegador (la página se cachea en el servidor)
-function Clock() {
+function Clock({ className = 'text-xl font-semibold md:text-3xl' }: { className?: string }) {
   const [time, setTime] = useState<string | null>(null)
 
   useEffect(() => {
@@ -22,11 +22,7 @@ function Clock() {
     return () => clearInterval(interval)
   }, [])
 
-  return (
-    <p className="min-h-[1.5em] text-xl font-semibold tabular-nums md:text-3xl">
-      {time ?? '--:--'}
-    </p>
-  )
+  return <p className={`min-h-[1.2em] tabular-nums ${className}`}>{time ?? '--:--'}</p>
 }
 
 export default Clock

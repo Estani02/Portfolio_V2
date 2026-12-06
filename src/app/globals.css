@@ -34,6 +34,11 @@ body::-webkit-scrollbar-thumb {
 }
 
 @layer components {
+  /* Superficie común de todas las tarjetas del bento */
+  .card {
+    @apply relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.08] shadow-xl shadow-black/10 backdrop-blur-md dark:bg-white/[0.04];
+  }
+
   /*
     Tarjetas de la grilla. Dentro de un .spotlight (SpotlightGrid) se iluminan siguiendo al mouse:
     ::after es el brillo suave del fondo y ::before el borde que se enciende cerca del cursor.

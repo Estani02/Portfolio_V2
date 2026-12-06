@@ -8,8 +8,20 @@
     "tagline": "I build real-time web, mobile and backend products.",
     "current": "Software Engineer at Global Think",
     "cta_projects": "See projects",
-    "cta_contact": "Let's talk",
-    "scroll": "Go to the about me section"
+    "cta_contact": "Let's talk"
+  },
+  "bento": {
+    "about": "About me",
+    "stack": "Stack",
+    "contact": "Contact",
+    "settings": "Preferences",
+    "featured": "Featured",
+    "experience": "Experience",
+    "years": "years building software",
+    "now_at": "Now at",
+    "education": "Education",
+    "schedule": "Schedule",
+    "open_project": "See {name} in projects"
   },
   "about": {
     "products": "I build products end to end: web, mobile and backend",
@@ -20,8 +32,6 @@
   },
   "projects": {
     "title": "Projects",
-    "p_1": "Mobility, roadside assistance, HR tech and investments.",
-    "p_2": "Real products, in production.",
     "subtitle": "Real products I've worked on, from frontend to backend.",
     "featured": "Featured",
     "more": "More projects",
@@ -33,22 +43,27 @@
     "items": {
       "viajaya": {
         "role": "Software Engineer · Global Think",
+        "short": "Real-time urban and corporate mobility.",
         "description": "Urban and corporate mobility app built in Córdoba. I work on live tracking, dynamic trip assignment and real-time messaging, keeping riders, drivers and operators in sync with WebSockets and geolocation."
       },
       "wayla": {
         "role": "Software Engineer · Global Think",
+        "short": "24/7 roadside assistance with live tracking.",
         "description": "24/7 roadside assistance platform: towing, light mechanics, battery and fuel. I build the assistance dispatch and real-time tracking, from the moment the user asks for help until the provider finishes the job."
       },
       "magnetohr": {
         "role": "Lead Frontend Developer · Roots",
+        "short": "Professional network with AI and NFT-verified skills.",
         "description": "Professional social network that combines AI and blockchain, where verified skills are represented as NFTs. I led the frontend (architecture, code reviews and mentoring) and built the Claim Page with Wagmi and Viem and the company landing page."
       },
       "iquo": {
         "role": "Full Stack Developer · Minery Report",
+        "short": "Real estate investment management.",
         "description": "Internal application to manage real estate project investments for Iquo, a company with over 30 years in the industry. I implemented JWT authentication, integrations with market analysis APIs and a dynamic, responsive UI."
       },
       "aginpro": {
         "role": "Frontend Developer · Roots",
+        "short": "Phonographic rights management.",
         "description": "Internal application to manage phonographic rights and music content licenses. I built reusable components and a responsive UI, using Redux to handle complex state."
       }
     }
@@ -73,9 +88,6 @@
   "languages": {
     "label": "Language"
   },
-  "exp": {
-    "title": "YEARS OF EXPERIENCE"
-  },
   "football": {
     "next_match": "Talleres next match",
     "last_match": "Last match",
@@ -86,10 +98,6 @@
   },
   "weather": {
     "icon_alt": "Current weather icon"
-  },
-  "position": {
-    "title": "CURRENT POSITION",
-    "subtitle": "Software Engineer"
   },
   "certificate": {
     "label": "Soy Henry Full Stack Developer certificate",

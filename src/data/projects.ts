@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image'
 
 import viajaya from '@/assets/images/projects/viajaya.jpg'
 import wayla from '@/assets/images/projects/wayla.jpg'
+import waylaMobile from '@/assets/images/projects/wayla-mobile.jpg'
 
 /** Id del proyecto: también es la clave de sus textos en messages/*.json (projects.items.<id>) */
 export type ProjectId = 'viajaya' | 'wayla' | 'magnetohr' | 'iquo' | 'aginpro'
@@ -16,6 +17,8 @@ export interface Project {
   accent: string
   url?: string
   image?: StaticImageData
+  /** Captura de la versión mobile, para las tarjetas altas del bento */
+  mobileImage?: StaticImageData
   featured?: boolean
 }
 
@@ -40,6 +43,7 @@ export const PROJECTS: Project[] = [
     accent: '#ff5a1f',
     url: 'https://wayla.net',
     image: wayla,
+    mobileImage: waylaMobile,
     featured: true,
   },
   {

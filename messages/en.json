@@ -130,9 +130,6 @@
   },
   "bookflow": {
     "label": "In development",
-    "description": "Point of sale for Argentine shops that keeps selling offline.",
-    "status": "Now: technical foundation",
-    "progress": "v1 progress: planning is done and the technical foundation is next (phase 2 of 6)",
-    "ticket_status": "In progress"
+    "description": "Point of sale for retail"
   }
 }

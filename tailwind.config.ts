@@ -48,12 +48,6 @@ const config: Config = {
           '45%, 88%': { clipPath: 'inset(0 0 0 0)', opacity: '1', transform: 'translateY(0)' },
           '96%, 100%': { clipPath: 'inset(0 0 0 0)', opacity: '0', transform: 'translateY(10px)' },
         },
-        // Franjas de obra que avanzan. El tamaño del fondo es el período de las franjas a 45°
-        // (8px × √2), así el corrimiento empalma sin saltos
-        stripes: {
-          from: { backgroundPosition: '0 0' },
-          to: { backgroundPosition: '11.31px 0' },
-        },
         // Ondas de la vista previa cuando el navegador no deja leer el audio real
         eq: {
           from: { transform: 'scaleY(0.2)' },
@@ -66,7 +60,6 @@ const config: Config = {
         rise: 'rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both',
         'marquee-x': 'marquee-x var(--marquee-duration, 40s) linear infinite',
         print: 'print 7s linear infinite',
-        stripes: 'stripes 0.8s linear infinite',
         // Los dos duran un ciclo completo; el retraso de cada nodo y tramo los encadena
         signal: 'signal 6s linear infinite backwards',
         node: 'node 6s ease-out infinite',

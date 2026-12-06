@@ -130,9 +130,6 @@
   },
   "bookflow": {
     "label": "Em desenvolvimento",
-    "description": "Ponto de venda para comércios argentinos que continua vendendo sem internet.",
-    "status": "Agora: base técnica",
-    "progress": "Progresso da v1: o planejamento está pronto e agora vem a base técnica (fase 2 de 6)",
-    "ticket_status": "Em andamento"
+    "description": "Ponto de venda para comércios"
   }
 }

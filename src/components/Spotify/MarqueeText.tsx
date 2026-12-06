@@ -1,22 +1,25 @@
 'use client'
 
-import type { CSSProperties } from 'react'
-
 import { useEffect, useRef, useState } from 'react'
 
 // Velocidad de lectura cómoda, en píxeles por segundo
-const SPEED = 40
-// Espacio entre el final del texto y la copia que entra detrás (pr-12)
-const GAP = 48
-// Parte del ciclo en la que el texto se queda quieto al principio (ver `marquee-hold`)
-const HOLD = 0.15
+const SPEED = 50
+// Pausa en cada punta para poder leer el principio y el final
+const HOLD_MS = 1500
+// Para que un desborde chico no haga un movimiento brusco
+const MIN_MOVE_MS = 1200
 
 /**
- * Texto de una sola línea. Si no entra, se desplaza en loop para mostrarlo entero: arranca quieto
- * un momento, avanza y vuelve a empezar sin salto (va duplicado). Con el mouse encima se frena.
- * Si entra, queda quieto como un texto común.
+ * Texto de una sola línea. Si no entra, va hasta el final y vuelve (como un rebote), con una pausa
+ * en cada punta. Con el mouse encima se frena. Si entra, queda quieto como un texto común.
  *
- * `textClassName` va en cada copia del texto (por ejemplo, el subrayado animado del título).
+ * Se anima con la Web Animations API y no con CSS porque así la pausa dura siempre lo mismo y la
+ * velocidad no depende del largo del texto (con keyframes en porcentajes, las dos irían juntas).
+ *
+ * El `px-3` (compensado con `-mx-3`) deja lugar para el degradé de los bordes: en cada punta, la
+ * primera y la última letra quedan fuera del degradé y se leen enteras.
+ *
+ * `textClassName` va en el texto (por ejemplo, el subrayado animado del título).
  */
 export function MarqueeText({
   text,
@@ -28,19 +31,20 @@ export function MarqueeText({
   textClassName?: string
 }) {
   const boxRef = useRef<HTMLSpanElement>(null)
-  const textRef = useRef<HTMLSpanElement>(null)
-  const [width, setWidth] = useState(0)
-  const [overflows, setOverflows] = useState(false)
+  const contentRef = useRef<HTMLSpanElement>(null)
+  // Cuántos píxeles le sobran al texto (0 si entra)
+  const [shift, setShift] = useState(0)
 
   useEffect(() => {
     const box = boxRef.current
-    const content = textRef.current
+    const content = contentRef.current
 
     if (!box || !content) return
 
     const measure = () => {
-      setWidth(content.offsetWidth)
-      setOverflows(content.offsetWidth > box.clientWidth + 1)
+      const overflow = content.offsetWidth - box.clientWidth
+
+      setShift(overflow > 1 ? Math.ceil(overflow) : 0)
     }
 
     measure()
@@ -53,36 +57,58 @@ export function MarqueeText({
     return () => observer.disconnect()
   }, [text])
 
-  const duration = (width + GAP) / SPEED / (1 - HOLD)
+  useEffect(() => {
+    const box = boxRef.current
+    const content = contentRef.current
+
+    if (!box || !content || !shift) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const move = Math.max(MIN_MOVE_MS, (shift / SPEED) * 1000)
+    const cycle = 2 * HOLD_MS + 2 * move
+    const at = (ms: number) => ms / cycle
+    const end = `translateX(-${shift}px)`
+    // La `easing` de cada keyframe vale para el tramo que empieza ahí: suave al ir y al volver
+    const animation = content.animate(
+      [
+        { transform: 'translateX(0)', offset: 0 },
+        { transform: 'translateX(0)', offset: at(HOLD_MS), easing: 'ease-in-out' },
+        { transform: end, offset: at(HOLD_MS + move) },
+        { transform: end, offset: at(2 * HOLD_MS + move), easing: 'ease-in-out' },
+        { transform: 'translateX(0)', offset: 1 },
+      ],
+      { duration: cycle, iterations: Infinity },
+    )
+
+    // Solo con mouse: en pantallas táctiles el "hover" queda pegado después de tocar
+    const pause = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') animation.pause()
+    }
+    const resume = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') animation.play()
+    }
+
+    box.addEventListener('pointerenter', pause)
+    box.addEventListener('pointerleave', resume)
+
+    return () => {
+      animation.cancel()
+      box.removeEventListener('pointerenter', pause)
+      box.removeEventListener('pointerleave', resume)
+    }
+  }, [shift])
 
   return (
     <span
       ref={boxRef}
-      className={`group/marquee block overflow-hidden whitespace-nowrap ${
-        overflows
-          ? '[mask-image:linear-gradient(to_right,transparent,#000_3%,#000_88%,transparent)]'
+      className={`-mx-3 block overflow-hidden whitespace-nowrap ${
+        shift
+          ? '[mask-image:linear-gradient(to_right,transparent,#000_12px,#000_calc(100%-12px),transparent)]'
           : ''
       } ${className}`}
     >
-      <span
-        className={`inline-flex ${
-          overflows
-            ? 'can-hover:group-hover/marquee:[animation-play-state:paused] motion-safe:animate-marquee-hold'
-            : ''
-        }`}
-        style={{ '--marquee-duration': `${duration}s` } as CSSProperties}
-      >
-        <span className={overflows ? 'pr-12' : ''}>
-          <span ref={textRef} className={textClassName}>
-            {text}
-          </span>
-        </span>
-        {/* La copia que entra detrás; los lectores de pantalla leen el texto una sola vez */}
-        {overflows ? (
-          <span aria-hidden className="pr-12 motion-reduce:hidden">
-            <span className={textClassName}>{text}</span>
-          </span>
-        ) : null}
+      <span ref={contentRef} className="inline-block px-3">
+        <span className={textClassName}>{text}</span>
       </span>
     </span>
   )

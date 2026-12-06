@@ -26,12 +26,25 @@ const config: Config = {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
         },
+        // Pulso que recorre un tramo de la línea en el primer 20% del ciclo y después espera su turno
+        signal: {
+          '0%': { transform: 'translateY(-100%)' },
+          '20%, 100%': { transform: 'translateY(100%)' },
+        },
+        // Un nodo se enciende cuando le llega el pulso y se apaga enseguida
+        node: {
+          '0%, 24%, 100%': { opacity: '0' },
+          '4%, 12%': { opacity: '1' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 1s ease-out both',
         'fade-up': 'fade-up 0.5s ease-out both',
         rise: 'rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both',
         'marquee-x': 'marquee-x var(--marquee-duration, 40s) linear infinite',
+        // Los dos duran un ciclo completo; el retraso de cada nodo y tramo los encadena
+        signal: 'signal 6s linear infinite backwards',
+        node: 'node 6s ease-out infinite',
       },
     },
   },

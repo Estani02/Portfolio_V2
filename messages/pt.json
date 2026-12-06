@@ -24,11 +24,26 @@
     "open_project": "Ver {name} em projetos"
   },
   "about": {
-    "products": "Construo produtos de ponta a ponta: web, mobile e backend",
-    "realtime": "Hoje desenvolvo plataformas em tempo real como ViajáYa e Wayla",
-    "architecture": "Projeto arquiteturas event-driven com WebSockets, NestJS e Google Cloud",
-    "leadership": "Liderei equipes de frontend: padrões, code review e mentoria",
-    "ai": "Exploro agentes de IA e servidores MCP para construir melhor e mais rápido"
+    "products": {
+      "title": "Ponta a ponta",
+      "detail": "Construo produtos web, mobile e backend"
+    },
+    "realtime": {
+      "title": "Tempo real",
+      "detail": "Hoje, plataformas como ViajáYa e Wayla"
+    },
+    "architecture": {
+      "title": "Event-driven",
+      "detail": "WebSockets, NestJS e Google Cloud"
+    },
+    "leadership": {
+      "title": "Liderança",
+      "detail": "Times de frontend, code review e mentoria"
+    },
+    "ai": {
+      "title": "IA aplicada",
+      "detail": "Agentes e MCP para construir mais rápido"
+    }
   },
   "projects": {
     "title": "Projetos",

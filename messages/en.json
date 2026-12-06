@@ -24,11 +24,26 @@
     "open_project": "See {name} in projects"
   },
   "about": {
-    "products": "I build products end to end: web, mobile and backend",
-    "realtime": "Today I develop real-time platforms like ViajáYa and Wayla",
-    "architecture": "I design event-driven architectures with WebSockets, NestJS and Google Cloud",
-    "leadership": "I've led frontend teams: standards, code reviews and mentoring",
-    "ai": "I explore AI agents and MCP servers to build better and faster"
+    "products": {
+      "title": "End to end",
+      "detail": "I build web, mobile and backend products"
+    },
+    "realtime": {
+      "title": "Real time",
+      "detail": "Today, platforms like ViajáYa and Wayla"
+    },
+    "architecture": {
+      "title": "Event-driven",
+      "detail": "WebSockets, NestJS and Google Cloud"
+    },
+    "leadership": {
+      "title": "Leadership",
+      "detail": "Frontend teams, code reviews and mentoring"
+    },
+    "ai": {
+      "title": "Applied AI",
+      "detail": "Agents and MCP to build faster"
+    }
   },
   "projects": {
     "title": "Projects",

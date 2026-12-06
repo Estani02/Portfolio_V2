@@ -130,6 +130,11 @@
   },
   "bookflow": {
     "label": "In development",
-    "description": "Point of sale for retail"
+    "description": "Point of sale for retail",
+    "add": "Add {name} ({price})",
+    "hint": "Build an order",
+    "charge": "Charge",
+    "clear": "Clear the order",
+    "printed": "Receipt printed for {total}"
   }
 }

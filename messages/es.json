@@ -130,6 +130,11 @@
   },
   "bookflow": {
     "label": "En desarrollo",
-    "description": "Punto de venta para comercios"
+    "description": "Punto de venta para comercios",
+    "add": "Agregar {name} ({price})",
+    "hint": "Armá tu compra",
+    "charge": "Cobrar",
+    "clear": "Vaciar la compra",
+    "printed": "Ticket impreso por {total}"
   }
 }

@@ -130,6 +130,11 @@
   },
   "bookflow": {
     "label": "Em desenvolvimento",
-    "description": "Ponto de venda para comércios"
+    "description": "Ponto de venda para comércios",
+    "add": "Adicionar {name} ({price})",
+    "hint": "Monte um pedido",
+    "charge": "Cobrar",
+    "clear": "Limpar o pedido",
+    "printed": "Cupom impresso de {total}"
   }
 }

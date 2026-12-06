@@ -86,6 +86,26 @@ Están todas en [`.env.example`](.env.example). Ninguna es obligatoria: si falta
 - **Fútbol:** el plan gratuito de API-Football puede no permitir los parámetros `last`/`next`; en ese caso la tarjeta muestra el modo "Proyecto en producción".
 - **Proyectos:** están en [`src/data/projects.ts`](src/data/projects.ts) (antes se leían de Firestore). Las capturas van en `src/assets/images/projects` y los textos de cada idioma en `messages/*.json`, dentro de `projects.items`.
 
+## 📊 Google Analytics
+
+GA4 se carga solo en producción (`VERCEL_ENV=production`, o `NODE_ENV=production` fuera de Vercel) y solo si está `NEXT_PUBLIC_GA_MEASUREMENT_ID`. En `next dev` y en los deploys de preview los eventos se muestran en la consola (`[analytics]`) en vez de mandarse.
+
+Los eventos se declaran en el HTML con `data-track` y cada `data-track-*` pasa a ser un parámetro (`data-track-content-id` → `content_id`); un solo listener en [`src/components/Analytics.tsx`](src/components/Analytics.tsx) los manda. Todos llevan `page_locale`.
+
+| Evento             | Cuándo                                  | Parámetros                                      |
+| ------------------ | --------------------------------------- | ----------------------------------------------- |
+| `contact_click`    | LinkedIn, GitHub, mail o agenda         | `method`, `location` (`intro` / `contact_tile`) |
+| `cta_click`        | Botón "Ver proyectos"                   | `target`                                        |
+| `select_content`   | Tarjeta de ViajáYa o Wayla en el inicio | `content_type` (`project`), `content_id`        |
+| `project_visit`    | Ir al sitio de un proyecto              | `project`, `location` (`screenshot` / `button`) |
+| `change_language`  | ES / EN / PT                            | `language`                                      |
+| `change_theme`     | Interruptor de tema                     | `theme` (el que se elige)                       |
+| `spotify_open`     | Abrir la canción en Spotify             |                                                 |
+| `spotify_preview`  | Play / pausa de la vista previa         | `action`                                        |
+| `certificate_open` | Certificado de Henry                    |                                                 |
+
+Para medir conversiones, marcar `contact_click` (y si se quiere `project_visit`) como **evento clave** en GA (_Administrar → Eventos_). Para filtrar por `method`, `location` o `project` en los informes hay que crearlos como **dimensiones personalizadas** con alcance de evento.
+
 ## 📦 Cómo se cargan los datos
 
 Las tarjetas de Spotify, clima y fútbol se renderizan en el servidor y se cachean (ISR):

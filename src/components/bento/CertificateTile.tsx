@@ -62,6 +62,7 @@ export default function CertificateTile({
       ref={cardRef}
       aria-label={t('label')}
       className={`tile card group flex flex-col gap-2 p-4 sm:p-5 ${className}`}
+      data-track="certificate_open"
       href="https://certificates.soyhenry.com/new-cert?id=5e82bb1f0e32c3860281fabc7393aa0fea2aa5a4e528ee7ca697fb838b5126b8"
       rel="noopener noreferrer"
       target="_blank"

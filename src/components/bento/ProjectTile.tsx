@@ -33,6 +33,9 @@ export default function ProjectTile({
       <Link
         aria-label={tb('open_project', { name: project.name })}
         className="absolute inset-0 z-20 rounded-3xl"
+        data-track="select_content"
+        data-track-content-id={project.id}
+        data-track-content-type="project"
         href={`/projects#${project.id}`}
       />
       <div

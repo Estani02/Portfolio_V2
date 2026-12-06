@@ -24,6 +24,8 @@ function ButtonThemes({ label }: { label: string }) {
         aria-label={label}
         checked={isDark}
         className={s.theme_switch__checkbox}
+        data-track="change_theme"
+        data-track-theme={isDark ? 'light' : 'dark'}
         type="checkbox"
         onChange={() => setTheme(isDark ? 'light' : 'dark')}
       />

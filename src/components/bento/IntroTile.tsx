@@ -44,6 +44,8 @@ export default function IntroTile({ className = '' }: { className?: string }) {
         <Magnetic>
           <Link
             className="group flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-white/20 transition-shadow hover:shadow-white/40"
+            data-track="cta_click"
+            data-track-target="projects"
             href="/projects"
           >
             {t('cta_projects')}
@@ -56,6 +58,9 @@ export default function IntroTile({ className = '' }: { className?: string }) {
         <Magnetic>
           <a
             className="flex items-center rounded-full border border-white/30 bg-white/5 px-5 py-2.5 text-sm font-bold transition-colors hover:bg-white/15"
+            data-track="contact_click"
+            data-track-location="intro"
+            data-track-method="email"
             href="mailto:estaniolmedo@gmail.com"
           >
             {t('cta_contact')}

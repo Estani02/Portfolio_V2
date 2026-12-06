@@ -96,6 +96,9 @@ function FeaturedProject({
             <a
               aria-label={t('visit', { name: project.name })}
               className="group block overflow-hidden rounded-xl border border-white/15 bg-black shadow-2xl shadow-black/50"
+              data-track="project_visit"
+              data-track-location="screenshot"
+              data-track-project={project.id}
               href={project.url}
               rel="noopener noreferrer"
               target="_blank"
@@ -132,6 +135,9 @@ function FeaturedProject({
           {project.url ? (
             <a
               className="mt-2 flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-lg transition hover:brightness-110 md:text-base"
+              data-track="project_visit"
+              data-track-location="button"
+              data-track-project={project.id}
               href={project.url}
               rel="noopener noreferrer"
               style={{ backgroundColor: project.accent }}

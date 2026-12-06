@@ -52,6 +52,8 @@ export function PreviewSong({
         aria-pressed={isPlaying}
         className="relative z-10 grid size-9 shrink-0 place-items-center rounded-full bg-[#1ed760] text-black shadow-lg shadow-[#1ed760]/25 transition hover:scale-105 active:scale-95"
         data-playing={isPlaying}
+        data-track="spotify_preview"
+        data-track-action={isPlaying ? 'pause' : 'play'}
         type="button"
         onClick={() => void togglePlay()}
       >

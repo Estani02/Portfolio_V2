@@ -4,10 +4,10 @@ import type { Metadata, Viewport } from 'next'
 
 import { notFound } from 'next/navigation'
 import { Roboto } from 'next/font/google'
-import { GoogleAnalytics } from '@next/third-parties/google'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { Analytics } from '@/components/Analytics'
 import Background from '@/components/background/Background'
 import { ScrollProgress } from '@/components/motion/ScrollProgress'
 import { routing } from '@/i18n/routing'
@@ -77,7 +77,11 @@ export default async function RootLayout({ children, params }: Props) {
 
   setRequestLocale(locale)
 
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+  // Solo se mide el sitio publicado: ni `next dev` ni los deploys de preview de Vercel
+  const isProduction = process.env.VERCEL_ENV
+    ? process.env.VERCEL_ENV === 'production'
+    : process.env.NODE_ENV === 'production'
+  const gaId = isProduction ? process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID : undefined
 
   return (
     // suppressHydrationWarning: next-themes agrega la clase del tema al <html> antes de hidratar
@@ -93,9 +97,9 @@ export default async function RootLayout({ children, params }: Props) {
             <ScrollProgress />
             {children}
           </Providers>
+          <Analytics gaId={gaId} />
         </NextIntlClientProvider>
       </body>
-      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   )
 }

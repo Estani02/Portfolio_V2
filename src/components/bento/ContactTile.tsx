@@ -66,6 +66,9 @@ export default function ContactTile({
             <a
               aria-label={t(key)}
               className="group/link flex size-full flex-col items-center justify-center gap-1.5 rounded-2xl bg-white/5 ring-1 ring-white/10 transition duration-300 hover:bg-white/10 hover:ring-white/30 active:scale-95"
+              data-track="contact_click"
+              data-track-location="contact_tile"
+              data-track-method={key}
               href={href}
               title={key === 'email' ? 'estaniolmedo@gmail.com' : undefined}
               {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}

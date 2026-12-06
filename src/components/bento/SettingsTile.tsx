@@ -43,6 +43,8 @@ export default function SettingsTile({
                 ? 'bg-white text-black'
                 : 'text-white/70 hover:bg-white/10 hover:text-white'
             }`}
+            data-track="change_language"
+            data-track-language={locale}
             href="/"
             hrefLang={locale}
             lang={locale}

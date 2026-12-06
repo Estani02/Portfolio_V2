@@ -96,6 +96,7 @@ export default async function SpotifyTile({
             <div className="min-w-0">
               <a
                 className="line-clamp-2 text-lg font-bold leading-tight hover:underline sm:text-xl xl:text-2xl"
+                data-track="spotify_open"
                 href={track.url}
                 rel="noopener noreferrer"
                 target="_blank"
@@ -119,6 +120,7 @@ export default async function SpotifyTile({
                     ? 'border border-white/20 text-white hover:bg-white/10'
                     : 'bg-[#1ed760] text-black hover:brightness-110'
                 }`}
+                data-track="spotify_open"
                 href={track.url}
                 rel="noopener noreferrer"
                 target="_blank"

@@ -22,6 +22,11 @@ const PRIMARY_ON_ERROR =
 const UNDERLINE =
   'inline-block bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-1 transition-[background-size] duration-300 ease-out group-hover/title:bg-[length:100%_2px] group-focus-visible/title:bg-[length:100%_2px]'
 
+// La hora se pliega (se desvanece y su lugar se cierra) mientras suenan las ondas o si la vista
+// previa falla, y vuelve igual al pausar. El margen negativo se come el `gap` de la fila al cerrarse
+const FOLDS_WHILE_PLAYING =
+  'inline-block max-w-24 overflow-hidden whitespace-nowrap transition-[max-width,opacity,margin] duration-500 ease-out motion-reduce:transition-none group-has-[[data-playing=true]]:-ml-3 group-has-[[data-playing=true]]:max-w-0 group-has-[[data-playing=true]]:opacity-0 group-has-[[data-status=error]]:-ml-3 group-has-[[data-status=error]]:max-w-0 group-has-[[data-status=error]]:opacity-0'
+
 // Surcos del vinilo
 const GROOVES = 'repeating-radial-gradient(circle, #111 0 1.5px, #1b1b1b 1.5px 3px)'
 
@@ -157,9 +162,9 @@ export default async function SpotifyTile({
                 <FaSpotify aria-hidden className="size-3.5" />
                 {track.previewUrl ? t('open') : t('listen')}
               </a>
-              {/* Mientras suena (o si la vista previa falla) se esconde: al lado del play van las ondas */}
+              {/* Mientras suena (o si la vista previa falla) se pliega: al lado del play van las ondas */}
               <PlayedAgo
-                className="text-xs text-white/50 group-has-[[data-playing=true]]:hidden group-has-[[data-status=error]]:hidden"
+                className={`text-xs text-white/50 ${FOLDS_WHILE_PLAYING}`}
                 date={track.playedAt}
               />
             </div>

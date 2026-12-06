@@ -257,7 +257,7 @@ export function PreviewSong({
 
       {status === 'error' ? null : <Waves graph={graph} on={status === 'playing'} />}
       {status === 'error' ? (
-        <span className="text-xs text-white/50" role="status">
+        <span className="text-xs text-white/50 motion-safe:animate-fade-in" role="status">
           {labels.error}
         </span>
       ) : null}

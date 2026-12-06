@@ -29,7 +29,19 @@ export const PROJECTS: Project[] = [
     id: 'viajaya',
     name: 'ViajáYa',
     period: { from: 2025 },
-    stack: ['React', 'Refine', 'Redux Toolkit', 'WebSockets', 'REST APIs'],
+    // Ordenado por peso en el proyecto: ~25 microservicios NestJS que se hablan por Pub/Sub y guardan
+    // en MongoDB, un servicio de Socket.io para el tiempo real, apps en React Native y deploy en
+    // Cloud Run con Docker. OSRM es el servidor propio de ruteo.
+    stack: [
+      'NestJS',
+      'Google Pub/Sub',
+      'MongoDB',
+      'Socket.io',
+      'React Native',
+      'Cloud Run',
+      'Docker',
+      'OSRM',
+    ],
     accent: '#7c8bff',
     url: 'https://viajaya.app',
     image: viajaya,
@@ -39,7 +51,18 @@ export const PROJECTS: Project[] = [
     id: 'wayla',
     name: 'Wayla',
     period: { from: 2025 },
-    stack: ['React', 'Refine', 'Redux Toolkit', 'WebSockets', 'REST APIs'],
+    // Misma base que ViajáYa (microservicios NestJS + Pub/Sub + MongoDB + Socket.io), con apps en
+    // Expo, servicios en Go y servidores MCP para el copiloto de IA.
+    stack: [
+      'NestJS',
+      'Google Pub/Sub',
+      'MongoDB',
+      'Socket.io',
+      'React Native',
+      'Expo',
+      'Go',
+      'MCP',
+    ],
     accent: '#ff5a1f',
     url: 'https://wayla.net',
     image: wayla,

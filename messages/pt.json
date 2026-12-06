@@ -142,5 +142,114 @@
     "pickup": "Motorista a caminho",
     "trip": "Em viagem",
     "done": "Chegou ao destino"
+  },
+  "services": {
+    "meta_title": "Desenvolvimento de software sob medida",
+    "meta_description": "Sistemas de vendas, estoque e agendamentos, apps e integrações feitos sob medida para o seu negócio. Estanislao Olmedo, desenvolvedor full stack em Córdoba, Argentina.",
+    "back": "Ir para o portfólio",
+    "eyebrow": "Desenvolvimento sob medida · Córdoba, Argentina",
+    "title": "Software <mark>sob medida</mark> para o seu negócio",
+    "subtitle": "Projeto e desenvolvo sistemas de vendas, estoque e agendamentos e apps pensados para o jeito que você trabalha. Sem planilhas soltas nem programas que não conversam entre si.",
+    "cta_meet": "Agende uma conversa",
+    "cta_email": "Me escreva",
+    "cta_note": "45 minutos por videochamada, sem custo e sem compromisso.",
+    "email_subject": "Consulta sobre desenvolvimento sob medida",
+    "problems_title": "Parece familiar?",
+    "problems": {
+      "stock": "Você controla o estoque numa planilha e ela nunca bate com o que tem.",
+      "sales": "Você só sabe quanto vendeu no dia quando fecha o caixa.",
+      "orders": "Pedidos e agendamentos chegam pelo WhatsApp e alguns se perdem.",
+      "tools": "Você usa três programas diferentes que não conversam entre si."
+    },
+    "services_title": "O que posso fazer pelo seu negócio",
+    "items": {
+      "management": {
+        "title": "Sistemas de gestão",
+        "text": "Vendas, estoque, clientes, fornecedores e relatórios num só lugar."
+      },
+      "pos": {
+        "title": "Ponto de venda",
+        "text": "Caixa ágil, cupons, fechamento de caixa e estoque por filial."
+      },
+      "bookings": {
+        "title": "Agendamentos e reservas",
+        "text": "Seus clientes agendam sozinhos e você vê a agenda do dia."
+      },
+      "apps": {
+        "title": "Apps móveis",
+        "text": "Apps para Android e iOS, para seus clientes ou sua equipe."
+      },
+      "realtime": {
+        "title": "Rastreamento ao vivo",
+        "text": "Pedidos, entregas ou veículos que você vê se movendo no mapa."
+      },
+      "integrations": {
+        "title": "Integrações",
+        "text": "Conecto seu sistema ao Mercado Pago, ao faturamento eletrônico, ao WhatsApp ou às suas planilhas."
+      }
+    },
+    "demos_title": "Experimente aqui mesmo",
+    "demo_pos": {
+      "label": "Ponto de venda",
+      "title": "Cobre em segundos",
+      "text": "Monte um pedido e cobre. É o Bookflow, o ponto de venda que estou desenvolvendo."
+    },
+    "demo_map": {
+      "label": "Tempo real",
+      "title": "Corridas ao vivo",
+      "text": "É assim que as corridas são atribuídas e acompanhadas na ViajáYa, onde trabalho com tempo real."
+    },
+    "about_title": "Quem está por trás",
+    "about_text": "Sou Estanislao Olmedo, desenvolvedor full stack. Construo software há {years, plural, one {# ano} other {# anos}} e hoje trabalho em plataformas de mobilidade em tempo real. Você fala diretamente comigo, da primeira mensagem à entrega.",
+    "about_years": "{years, plural, one {ano} other {anos}} construindo software",
+    "about_link": "Ver meu portfólio",
+    "process_title": "Como trabalhamos",
+    "steps": {
+      "talk": {
+        "title": "Conversa",
+        "text": "Você me conta o que precisa e como trabalha hoje."
+      },
+      "proposal": {
+        "title": "Proposta",
+        "text": "Envio por escrito o que inclui, quanto custa e quanto tempo leva."
+      },
+      "build": {
+        "title": "Desenvolvimento por etapas",
+        "text": "Você vê avanços com frequência e começa a usar partes do sistema antes do fim."
+      },
+      "launch": {
+        "title": "Lançamento e suporte",
+        "text": "Colocamos em funcionamento com sua equipe e continuo disponível para ajustes e melhorias."
+      }
+    },
+    "faq_title": "Perguntas frequentes",
+    "faq": {
+      "price": {
+        "q": "Quanto custa?",
+        "a": "Depende do que você precisa. Depois da primeira conversa, envio uma proposta com preço e prazo fechados, para você saber desde o início quanto vai investir."
+      },
+      "time": {
+        "q": "Quanto tempo leva?",
+        "a": "Um sistema pequeno pode ficar pronto em poucas semanas e um maior, em alguns meses. Como trabalhamos por etapas, você começa a usar antes do fim."
+      },
+      "owner": {
+        "q": "O sistema é meu?",
+        "a": "Sim. O código e os dados são seus."
+      },
+      "after": {
+        "q": "O que acontece depois da entrega?",
+        "a": "Posso continuar com a manutenção e as melhorias, ou deixar tudo documentado para quem você quiser dar continuidade."
+      },
+      "existing": {
+        "q": "E se eu já tiver um sistema?",
+        "a": "Podemos melhorá-lo, conectá-lo a outras ferramentas ou levar seus dados para um novo."
+      },
+      "remote": {
+        "q": "Você trabalha só em Córdoba?",
+        "a": "Não, trabalho remotamente com negócios de toda a Argentina."
+      }
+    },
+    "final_title": "Tem um projeto em mente?",
+    "final_text": "Me conte o que você precisa e vemos juntos como resolver."
   }
 }

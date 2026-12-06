@@ -142,5 +142,114 @@
     "pickup": "Driver on the way",
     "trip": "On a trip",
     "done": "Arrived"
+  },
+  "services": {
+    "meta_title": "Custom software development",
+    "meta_description": "Sales, inventory and booking systems, apps and integrations built for your business. Estanislao Olmedo, full stack developer in Córdoba, Argentina.",
+    "back": "Go to portfolio",
+    "eyebrow": "Custom development · Córdoba, Argentina",
+    "title": "<mark>Custom</mark> software for your business",
+    "subtitle": "I design and build sales, inventory and booking systems and apps that fit the way you work. No loose spreadsheets, no tools that don't talk to each other.",
+    "cta_meet": "Book a call",
+    "cta_email": "Email me",
+    "cta_note": "45 minutes over video, free and with no commitment.",
+    "email_subject": "Custom development inquiry",
+    "problems_title": "Sound familiar?",
+    "problems": {
+      "stock": "Your inventory lives in a spreadsheet and never matches what's on the shelf.",
+      "sales": "You don't know how much you sold today until you close the register.",
+      "orders": "Orders and bookings arrive over WhatsApp and some get lost.",
+      "tools": "You use three different tools that don't talk to each other."
+    },
+    "services_title": "What I can build for your business",
+    "items": {
+      "management": {
+        "title": "Management systems",
+        "text": "Sales, inventory, customers, suppliers and reports in one place."
+      },
+      "pos": {
+        "title": "Point of sale",
+        "text": "Fast checkout, receipts, register closing and stock per branch."
+      },
+      "bookings": {
+        "title": "Bookings and appointments",
+        "text": "Your customers book on their own and you see the day's schedule."
+      },
+      "apps": {
+        "title": "Mobile apps",
+        "text": "Android and iOS apps for your customers or your team."
+      },
+      "realtime": {
+        "title": "Live tracking",
+        "text": "Orders, deliveries or vehicles you can watch move on the map."
+      },
+      "integrations": {
+        "title": "Integrations",
+        "text": "I connect your system with Mercado Pago, electronic invoicing, WhatsApp or your spreadsheets."
+      }
+    },
+    "demos_title": "Try it right here",
+    "demo_pos": {
+      "label": "Point of sale",
+      "title": "Check out in seconds",
+      "text": "Build an order and charge it. This is Bookflow, the point of sale I'm building."
+    },
+    "demo_map": {
+      "label": "Real time",
+      "title": "Live rides",
+      "text": "This is how rides are dispatched and tracked at ViajáYa, where I work on the real-time side."
+    },
+    "about_title": "Who's behind it",
+    "about_text": "I'm Estanislao Olmedo, a full stack developer. I've been building software for {years, plural, one {# year} other {# years}} and today I work on real-time mobility platforms. You'll talk directly with me, from the first message to delivery.",
+    "about_years": "{years, plural, one {year} other {years}} building software",
+    "about_link": "See my portfolio",
+    "process_title": "How we work",
+    "steps": {
+      "talk": {
+        "title": "Talk",
+        "text": "You tell me what you need and how you work today."
+      },
+      "proposal": {
+        "title": "Proposal",
+        "text": "I send you in writing what's included, what it costs and how long it takes."
+      },
+      "build": {
+        "title": "Built in stages",
+        "text": "You see progress often and start using parts of the system before the end."
+      },
+      "launch": {
+        "title": "Launch and support",
+        "text": "We roll it out with your team and I stay available for tweaks and improvements."
+      }
+    },
+    "faq_title": "Frequently asked questions",
+    "faq": {
+      "price": {
+        "q": "How much does it cost?",
+        "a": "It depends on what you need. After our first call I send you a proposal with a fixed price and timeline, so you know from the start what you'll invest."
+      },
+      "time": {
+        "q": "How long does it take?",
+        "a": "A small system can be ready in a few weeks and a bigger one in a few months. Since we work in stages, you start using it before the end."
+      },
+      "owner": {
+        "q": "Is the system mine?",
+        "a": "Yes. The code and the data are yours."
+      },
+      "after": {
+        "q": "What happens after delivery?",
+        "a": "I can keep handling maintenance and improvements, or leave everything documented so anyone you choose can take it over."
+      },
+      "existing": {
+        "q": "What if I already have a system?",
+        "a": "We can improve it, connect it with other tools or move your data to a new one."
+      },
+      "remote": {
+        "q": "Do you only work in Córdoba?",
+        "a": "No, I work remotely with businesses all across Argentina."
+      }
+    },
+    "final_title": "Have a project in mind?",
+    "final_text": "Tell me what you need and we'll work out how to solve it together."
   }
 }

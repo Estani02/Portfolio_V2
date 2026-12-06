@@ -4,6 +4,8 @@ import { useTranslations } from 'next-intl'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6'
 import { LuCalendar, LuMail, LuSend } from 'react-icons/lu'
 
+import { EMAIL, MEETING_URL } from '@/lib/site'
+
 import { Tile, TileLabel } from './Tile'
 
 interface ContactLink {
@@ -31,14 +33,14 @@ const LINKS: ContactLink[] = [
   },
   {
     key: 'email',
-    href: 'mailto:estaniolmedo@gmail.com',
+    href: `mailto:${EMAIL}`,
     Icon: LuMail,
     color: '#ff6b5e',
     external: false,
   },
   {
     key: 'meet',
-    href: 'https://calendly.com/estaniolmedo/45min',
+    href: MEETING_URL,
     Icon: LuCalendar,
     color: '#34d17a',
     external: true,
@@ -70,7 +72,7 @@ export default function ContactTile({
               data-track-location="contact_tile"
               data-track-method={key}
               href={href}
-              title={key === 'email' ? 'estaniolmedo@gmail.com' : undefined}
+              title={key === 'email' ? EMAIL : undefined}
               {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
             >
               <Icon

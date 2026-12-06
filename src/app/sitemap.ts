@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next'
 
-const SITE_URL = 'https://estaniolmedo.vercel.app'
+import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { es: '/', en: '/en', pt: '/pt' },
     { es: '/projects', en: '/en/projects', pt: '/pt/projects' },
+    { es: '/servicios', en: '/en/servicios', pt: '/pt/servicios' },
   ]
 
   return pages.map((paths) => ({

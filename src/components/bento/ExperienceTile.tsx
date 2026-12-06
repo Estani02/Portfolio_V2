@@ -5,11 +5,9 @@ import { LuBriefcase } from 'react-icons/lu'
 // Versión blanca del logo (la del footer de globalthink.io), pensada para fondos oscuros
 import logo from '@/assets/images/global-think-logo.png'
 import { CountUp } from '@/components/motion/CountUp'
+import { careerYears } from '@/lib/site'
 
 import { Tile, TileLabel } from './Tile'
-
-// Año de la primera experiencia profesional
-const CAREER_START_YEAR = 2023
 
 /** Años de experiencia (se calculan solos) y dónde trabajo hoy */
 export default function ExperienceTile({
@@ -21,7 +19,7 @@ export default function ExperienceTile({
 }) {
   const t = useTranslations('bento')
   // Se calcula en cada regeneración de la página (ISR), así que el número sube solo cada año
-  const years = Math.max(1, new Date().getFullYear() - CAREER_START_YEAR)
+  const years = careerYears()
 
   return (
     <Tile

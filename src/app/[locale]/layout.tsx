@@ -11,14 +11,11 @@ import { Analytics } from '@/components/Analytics'
 import Background from '@/components/background/Background'
 import { ScrollProgress } from '@/components/motion/ScrollProgress'
 import { routing } from '@/i18n/routing'
+import { OG_IMAGE, SITE_URL } from '@/lib/site'
 
 import Providers from '../providers'
 
 const font = Roboto({ weight: ['400', '700'], subsets: ['latin'], display: 'swap' })
-
-const SITE_URL = 'https://estaniolmedo.vercel.app'
-const OG_IMAGE =
-  'https://user-images.githubusercontent.com/74038190/212259468-9e0679b0-d909-41f0-9ed2-80ca3d51ce90.png'
 
 type Props = {
   children: React.ReactNode

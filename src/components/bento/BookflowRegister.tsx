@@ -142,10 +142,11 @@ function Paper({
  * detrás de otro. Si el visitante toca un producto, el ticket que cuelga se corta y la impresora
  * espera; al cobrar, imprime el ticket con su compra y después vuelve a lo de antes.
  *
- * Entre lg y xl la tarjeta es una celda angosta y no entran ni el ticket ni el teclado, así que
- * ahí no van.
+ * En el bento, entre lg y xl la tarjeta es una celda angosta y no entran ni el ticket ni el
+ * teclado, así que ahí no van. Con `alwaysVisible` se muestran en todos los tamaños (para tarjetas
+ * que siempre son anchas).
  */
-export function BookflowRegister() {
+export function BookflowRegister({ alwaysVisible = false }: { alwaysVisible?: boolean }) {
   const t = useTranslations('bookflow')
   // Ticket colgando de la impresora (null: la impresora espera que el visitante cobre)
   const [ticket, setTicket] = useState<Ticket | null>({
@@ -233,7 +234,7 @@ export function BookflowRegister() {
     <>
       <div
         aria-hidden
-        className="pointer-events-none absolute right-4 top-0 h-[70%] w-24 sm:right-5 lg:hidden xl:block"
+        className={`pointer-events-none absolute right-4 top-0 h-[70%] w-24 sm:right-5 ${alwaysVisible ? '' : 'lg:hidden xl:block'}`}
       >
         {/* La ranura de la impresora */}
         <div className="relative z-10 h-2 rounded-b-md bg-black/70 shadow-md shadow-black/40" />
@@ -245,7 +246,9 @@ export function BookflowRegister() {
       </div>
 
       {/* Teclado de la caja: deja libre la columna del ticket */}
-      <div className="flex flex-wrap items-center gap-1.5 pr-28 lg:hidden xl:flex">
+      <div
+        className={`flex flex-wrap items-center gap-1.5 pr-28 ${alwaysVisible ? '' : 'lg:hidden xl:flex'}`}
+      >
         {PRODUCTS.map(({ id, name, price, icon: Icon }) => {
           const qty = cart[id] ?? 0
 

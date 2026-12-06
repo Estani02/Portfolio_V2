@@ -5,6 +5,7 @@ import DeskAnimation from '@/assets/DeskAnimation/DeskAnimation'
 import Reveal from '@/components/Reveal/Reveal'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { Link } from '@/i18n/navigation'
+import { EMAIL } from '@/lib/site'
 
 import { Tile } from './Tile'
 
@@ -61,7 +62,7 @@ export default function IntroTile({ className = '' }: { className?: string }) {
             data-track="contact_click"
             data-track-location="intro"
             data-track-method="email"
-            href="mailto:estaniolmedo@gmail.com"
+            href={`mailto:${EMAIL}`}
           >
             {t('cta_contact')}
           </a>

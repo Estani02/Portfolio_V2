@@ -142,5 +142,114 @@
     "pickup": "Chofer en camino",
     "trip": "En viaje",
     "done": "Llegó a destino"
+  },
+  "services": {
+    "meta_title": "Desarrollo de software a medida",
+    "meta_description": "Sistemas de ventas, stock, turnos, apps e integraciones hechos a medida para tu negocio. Estanislao Olmedo, desarrollador full stack en Córdoba, Argentina.",
+    "back": "Ir al portfolio",
+    "eyebrow": "Desarrollo a medida · Córdoba, Argentina",
+    "title": "Software <mark>a medida</mark> para tu negocio",
+    "subtitle": "Diseño y desarrollo sistemas de ventas, stock, turnos y apps pensados para cómo trabajás vos. Sin planillas sueltas ni programas que no se hablan entre sí.",
+    "cta_meet": "Agendá una charla",
+    "cta_email": "Escribime",
+    "cta_note": "45 minutos por videollamada, sin costo ni compromiso.",
+    "email_subject": "Consulta por desarrollo a medida",
+    "problems_title": "¿Te suena?",
+    "problems": {
+      "stock": "Llevás el stock en una planilla y nunca coincide con lo que hay.",
+      "sales": "No sabés cuánto vendiste hoy hasta que cerrás la caja.",
+      "orders": "Los pedidos y turnos llegan por WhatsApp y alguno se pierde.",
+      "tools": "Usás tres programas distintos que no se hablan entre sí."
+    },
+    "services_title": "Qué puedo hacer por tu negocio",
+    "items": {
+      "management": {
+        "title": "Sistemas de gestión",
+        "text": "Ventas, stock, clientes, proveedores y reportes en un solo lugar."
+      },
+      "pos": {
+        "title": "Puntos de venta",
+        "text": "Caja ágil, tickets, cierres de caja y stock por sucursal."
+      },
+      "bookings": {
+        "title": "Turnos y reservas",
+        "text": "Tus clientes reservan solos y vos ves la agenda del día."
+      },
+      "apps": {
+        "title": "Apps móviles",
+        "text": "Apps para Android y iOS, para tus clientes o para tu equipo."
+      },
+      "realtime": {
+        "title": "Seguimiento en vivo",
+        "text": "Pedidos, envíos o vehículos que se ven moverse en el mapa."
+      },
+      "integrations": {
+        "title": "Integraciones",
+        "text": "Conecto tu sistema con Mercado Pago, facturación electrónica, WhatsApp o tus planillas."
+      }
+    },
+    "demos_title": "Probalo acá mismo",
+    "demo_pos": {
+      "label": "Punto de venta",
+      "title": "Cobrá en segundos",
+      "text": "Armá una compra y cobrala. Es Bookflow, el punto de venta que estoy desarrollando."
+    },
+    "demo_map": {
+      "label": "Tiempo real",
+      "title": "Viajes en vivo",
+      "text": "Así se asignan y se siguen los viajes en ViajáYa, donde trabajo en el tiempo real."
+    },
+    "about_title": "Quién está detrás",
+    "about_text": "Soy Estanislao Olmedo, desarrollador full stack. Hace {years, plural, one {# año} other {# años}} que construyo software y hoy trabajo en plataformas de movilidad en tiempo real. Vas a hablar directamente conmigo, del primer mensaje a la entrega.",
+    "about_years": "{years, plural, one {año} other {años}} construyendo software",
+    "about_link": "Ver mi portfolio",
+    "process_title": "Cómo trabajamos",
+    "steps": {
+      "talk": {
+        "title": "Charla",
+        "text": "Me contás qué necesitás y cómo trabajás hoy."
+      },
+      "proposal": {
+        "title": "Propuesta",
+        "text": "Te paso por escrito qué incluye, cuánto sale y cuánto tarda."
+      },
+      "build": {
+        "title": "Desarrollo por etapas",
+        "text": "Ves avances seguido y empezás a usar partes del sistema antes del final."
+      },
+      "launch": {
+        "title": "Lanzamiento y soporte",
+        "text": "Lo ponemos en marcha con tu equipo y sigo disponible para ajustes y mejoras."
+      }
+    },
+    "faq_title": "Preguntas frecuentes",
+    "faq": {
+      "price": {
+        "q": "¿Cuánto cuesta?",
+        "a": "Depende de lo que necesites. Después de la primera charla te paso una propuesta con precio y plazo cerrados, así sabés desde el principio cuánto vas a invertir."
+      },
+      "time": {
+        "q": "¿Cuánto tarda?",
+        "a": "Un sistema chico puede estar en pocas semanas y uno más grande, en algunos meses. Como trabajamos por etapas, empezás a usarlo antes del final."
+      },
+      "owner": {
+        "q": "¿El sistema es mío?",
+        "a": "Sí. El código y los datos son tuyos."
+      },
+      "after": {
+        "q": "¿Qué pasa después de la entrega?",
+        "a": "Puedo seguir con el mantenimiento y las mejoras, o dejarte todo documentado para que lo continúe quien quieras."
+      },
+      "existing": {
+        "q": "¿Y si ya tengo un sistema?",
+        "a": "Podemos mejorarlo, conectarlo con otras herramientas o pasar tus datos a uno nuevo."
+      },
+      "remote": {
+        "q": "¿Trabajás solo en Córdoba?",
+        "a": "No, trabajo de forma remota con negocios de todo el país."
+      }
+    },
+    "final_title": "¿Tenés un proyecto en mente?",
+    "final_text": "Contame qué necesitás y vemos juntos cómo resolverlo."
   }
 }

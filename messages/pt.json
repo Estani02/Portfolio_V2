@@ -1,29 +1,64 @@
 {
   "metadata": {
     "title": "Estanislao Olmedo | Desenvolvedor Full Stack",
-    "description": "Portfólio de Estanislao Olmedo, desenvolvedor Full Stack de Córdoba, Argentina. Projetos, experiência e tecnologias com as quais trabalho."
+    "description": "Estanislao Olmedo, Software Engineer e desenvolvedor Full Stack de Córdoba, Argentina. Construo plataformas em tempo real: web, mobile e backend."
   },
   "header": {
     "position": "Desenvolvedor Full Stack",
+    "tagline": "Construo produtos web, mobile e backend em tempo real.",
+    "current": "Software Engineer na Global Think",
+    "cta_projects": "Ver projetos",
+    "cta_contact": "Vamos conversar",
     "scroll": "Ir para a seção sobre mim"
   },
   "about": {
-    "experienced": "Experiente na criação de soluções de software personalizadas de acordo com as necessidades",
-    "enthusiastic": "Estou entusiasmado em aprender e explorar novas tecnologias",
-    "capable": "Habilidoso em design e desenvolvimento de aplicações",
-    "group_projects": "Habilidade para trabalhar em projetos em grupo, concluindo-os dentro do prazo e da forma adequada",
-    "search": "Em busca de oportunidades desafiadoras para continuar crescendo em minha carreira como programador"
+    "products": "Construo produtos de ponta a ponta: web, mobile e backend",
+    "realtime": "Hoje desenvolvo plataformas em tempo real como ViajáYa e Wayla",
+    "architecture": "Projeto arquiteturas event-driven com WebSockets, NestJS e Google Cloud",
+    "leadership": "Liderei equipes de frontend: padrões, code review e mentoria",
+    "ai": "Exploro agentes de IA e servidores MCP para construir melhor e mais rápido"
   },
   "projects": {
     "title": "Projetos",
-    "p_1": "Convido você a dar uma olhada nos trabalhos que realizei.",
-    "p_2": "Você encontrará projetos de diversas complexidades.",
-    "card_alt": "Espaço de trabalho de programador",
+    "p_1": "Mobilidade, assistência veicular, HR tech e investimentos.",
+    "p_2": "Produtos reais, em produção.",
+    "subtitle": "Produtos reais em que trabalhei, do frontend ao backend.",
+    "featured": "Destaques",
+    "more": "Mais projetos",
     "back": "Voltar ao início",
-    "empty": "Não foi possível carregar os projetos agora. Tente novamente mais tarde.",
-    "github": "Ver o código de {name} no GitHub",
-    "demo": "Abrir {name}",
-    "image_alt": "Captura de tela do projeto {name}"
+    "visit": "Visitar {name}",
+    "client": "Projeto de cliente",
+    "present": "hoje",
+    "image_alt": "Captura de {name}",
+    "items": {
+      "viajaya": {
+        "role": "Software Engineer · Global Think",
+        "description": "App de mobilidade urbana e corporativa feito em Córdoba. Trabalho com rastreamento ao vivo, atribuição dinâmica de corridas e mensagens em tempo real, mantendo passageiros, motoristas e operadores sincronizados com WebSockets e geolocalização."
+      },
+      "wayla": {
+        "role": "Software Engineer · Global Think",
+        "description": "Plataforma de assistência veicular 24/7: guincho, mecânica leve, bateria e combustível. Desenvolvo o dispatch das assistências e o acompanhamento em tempo real, desde o pedido de ajuda do usuário até o prestador concluir o serviço."
+      },
+      "magnetohr": {
+        "role": "Lead Frontend Developer · Roots",
+        "description": "Rede social profissional que combina IA e blockchain: as habilidades verificadas são representadas por NFTs. Liderei o frontend (arquitetura, code review e mentoria) e construí a Claim Page com Wagmi e Viem e a landing institucional."
+      },
+      "iquo": {
+        "role": "Full Stack Developer · Minery Report",
+        "description": "Aplicação interna para gerenciar investimentos em projetos imobiliários da Iquo, empresa com mais de 30 anos no setor. Implementei autenticação com JWT, integrações com APIs de análise de mercado e uma interface dinâmica e responsiva."
+      },
+      "aginpro": {
+        "role": "Frontend Developer · Roots",
+        "description": "Aplicação interna para administrar direitos fonográficos e licenças de conteúdo musical. Construí componentes reutilizáveis e uma interface responsiva, com Redux para gerenciar estados complexos."
+      }
+    }
+  },
+  "skills": {
+    "label": "Tecnologias que uso",
+    "languages": "Linguagens",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "tools": "Tools"
   },
   "spotify": {
     "recently": "Ouvido Recentemente",
@@ -54,7 +89,7 @@
   },
   "position": {
     "title": "POSIÇÃO ATUAL",
-    "subtitle": "Desenvolvedor de Software"
+    "subtitle": "Software Engineer"
   },
   "certificate": {
     "label": "Certificado de Full Stack Developer da Soy Henry",

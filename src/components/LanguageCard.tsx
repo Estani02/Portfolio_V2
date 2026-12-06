@@ -1,7 +1,10 @@
 import { useLocale, useTranslations } from 'next-intl'
+import * as motion from 'motion/react-client'
 
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
+
+import { enter } from './motion/tile'
 
 const LABELS = { es: 'Español', en: 'English', pt: 'Português' } as const
 
@@ -10,9 +13,10 @@ function LanguageCard() {
   const t = useTranslations('languages')
 
   return (
-    <nav
+    <motion.nav
       aria-label={t('label')}
-      className="relative flex flex-col items-center justify-center gap-3 rounded-2xl bg-gradient-to-tl from-[#cc2b5e]/30 to-[#753a88]/30 p-2 font-bold shadow-2xl shadow-[#cc2b5e]/30 md:text-2xl xl:col-start-4 xl:row-start-1 xl:p-5 xl:text-4xl"
+      className="tile relative flex flex-col items-center justify-center gap-3 rounded-2xl bg-gradient-to-tl from-[#cc2b5e]/30 to-[#753a88]/30 p-2 font-bold shadow-2xl shadow-[#cc2b5e]/30 md:text-2xl xl:col-start-4 xl:row-start-1 xl:p-5 xl:text-4xl"
+      {...enter(0.18)}
     >
       <div className="flex w-full flex-col items-center gap-2 xl:gap-5">
         {routing.locales.map((locale) => (
@@ -32,7 +36,7 @@ function LanguageCard() {
           </Link>
         ))}
       </div>
-    </nav>
+    </motion.nav>
   )
 }
 

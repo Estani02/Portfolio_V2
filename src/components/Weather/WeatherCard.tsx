@@ -2,11 +2,13 @@ import type { Locale } from '@/i18n/routing'
 
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
+import * as motion from 'motion/react-client'
 
 import Clock from '@/components/Weather/Clock'
 import Sun from '@/assets/weatherSun/Sun'
 import Moon from '@/assets/weatherMoon/Moon'
 import { getWeather } from '@/lib/weather'
+import { enter } from '@/components/motion/tile'
 
 // Si la API del clima falla, se estima día/noche con la hora de Córdoba
 function isDaytimeInCordoba() {
@@ -26,12 +28,13 @@ async function WeatherCard({ locale }: { locale: Locale }) {
   const isDaytime = weather?.isDaytime ?? isDaytimeInCordoba()
 
   return (
-    <div
-      className={`col-span-2 w-full rounded-2xl xl:col-start-3 xl:row-start-4 ${
+    <motion.div
+      className={`tile relative col-span-2 w-full rounded-2xl xl:col-start-3 xl:row-start-4 ${
         isDaytime
           ? 'bg-gradient-to-tr from-[#66aee2] to-[#039be5]/40 shadow-2xl shadow-[#66aee2]'
           : 'bg-gradient-to-tr from-[#374387] to-[#040f2d] shadow-2xl shadow-[#374387]'
       }`}
+      {...enter(0.12)}
     >
       <div className="flex h-full w-full flex-row-reverse items-center justify-between gap-2 overflow-hidden rounded-2xl bg-clip-padding p-4 text-white backdrop-blur-sm sm:justify-around sm:p-6">
         <div className="shrink-0 scale-75 sm:scale-100">{isDaytime ? <Sun /> : <Moon />}</div>
@@ -62,7 +65,7 @@ async function WeatherCard({ locale }: { locale: Locale }) {
           ) : null}
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }
 

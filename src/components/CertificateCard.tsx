@@ -5,8 +5,11 @@ import { useEffect, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { MdOpenInNew } from 'react-icons/md'
 import confetti from 'canvas-confetti'
+import { motion } from 'motion/react'
 
 import henry from '@/assets/images/mockups_henry.png'
+
+import { enter, lift } from './motion/tile'
 
 // Tiempo mínimo entre dos lluvias de confeti
 const CONFETTI_COOLDOWN_MS = 3000
@@ -46,14 +49,16 @@ function CertificateCard() {
   }
 
   return (
-    <a
+    <motion.a
       ref={cardRef}
       aria-label={t('label')}
-      className="group relative col-span-2 flex min-h-56 justify-center overflow-hidden rounded-2xl bg-[#0B0D0F] p-4 text-white shadow-2xl shadow-[#FFFF01]/30 transition duration-300 ease-in-out hover:scale-[103%] hover:shadow-[#FFFF01]/50 md:col-span-1 md:aspect-square md:max-w-lg md:p-5 xl:col-start-4 xl:row-start-5 xl:aspect-auto"
+      className="tile group relative col-span-2 flex min-h-56 justify-center overflow-hidden rounded-2xl bg-[#0B0D0F] p-4 text-white shadow-2xl shadow-[#FFFF01]/30 transition-shadow duration-300 hover:shadow-[#FFFF01]/50 md:col-span-1 md:aspect-square md:max-w-lg md:p-5 xl:col-start-4 xl:row-start-5 xl:aspect-auto"
       href="https://certificates.soyhenry.com/new-cert?id=5e82bb1f0e32c3860281fabc7393aa0fea2aa5a4e528ee7ca697fb838b5126b8"
       rel="noopener noreferrer"
       target="_blank"
       onMouseEnter={launchConfetti}
+      {...enter(0.18)}
+      {...lift}
     >
       <Image
         alt={t('image_alt')}
@@ -69,7 +74,7 @@ function CertificateCard() {
         aria-hidden
         className="absolute right-2 top-2 size-4 text-white/50 md:right-5 md:top-5 md:size-6"
       />
-    </a>
+    </motion.a>
   )
 }
 

@@ -15,7 +15,7 @@ export default async function SpotifyCard() {
   const alt = track ? t('cover_alt', { name: track.name }) : ''
 
   return (
-    <section className="relative isolate flex h-fit w-full max-w-md justify-center overflow-hidden rounded-2xl text-white/50 shadow-2xl shadow-white/30 backdrop-blur-sm md:max-w-lg md:flex-col">
+    <section className="tile relative isolate flex h-fit w-full max-w-md justify-center overflow-hidden rounded-2xl text-white/50 shadow-2xl shadow-white/30 backdrop-blur-sm md:max-w-lg md:flex-col">
       <Image
         fill
         alt=""

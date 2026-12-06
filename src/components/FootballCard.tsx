@@ -5,11 +5,13 @@ import type { Match } from '@/lib/football'
 
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
+import * as motion from 'motion/react-client'
 
 import players from '@/assets/images/Talleres-min.png'
 import bg from '@/assets/images/bg_talleres.jpg'
 import mario from '@/assets/images/mario.gif'
 import { getMatches, isLive } from '@/lib/football'
+import { enter, lift } from '@/components/motion/tile'
 
 const DATE_LOCALE: Record<Locale, string> = { es: 'es-AR', en: 'en-US', pt: 'pt-BR' }
 
@@ -96,7 +98,10 @@ async function FootballCard({ locale }: { locale: Locale }) {
   // Sin datos (sin claves o la API no devuelve partidos) se muestra el modo "en producción"
   if (!next) {
     return (
-      <div className="relative col-span-2 min-h-48 w-full overflow-hidden rounded-2xl text-white shadow-2xl shadow-[#040d2d]/30 xl:col-start-1 xl:row-start-5">
+      <motion.div
+        className="tile relative col-span-2 min-h-48 w-full overflow-hidden rounded-2xl text-white shadow-2xl shadow-[#040d2d]/30 xl:col-start-1 xl:row-start-5"
+        {...enter(0)}
+      >
         <Image
           fill
           unoptimized
@@ -108,14 +113,18 @@ async function FootballCard({ locale }: { locale: Locale }) {
         <p className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold backdrop-blur-sm md:text-sm">
           {t('in_production')}
         </p>
-      </div>
+      </motion.div>
     )
   }
 
   const date = formatMatchDate(next.date, locale)
 
   return (
-    <div className="group relative isolate col-span-2 h-full min-h-56 w-full overflow-hidden rounded-2xl text-white shadow-2xl shadow-[#040d2d]/30 transition-transform duration-200 hover:scale-[103%] xl:col-start-1 xl:row-start-5">
+    <motion.div
+      className="tile group relative col-span-2 h-full min-h-56 w-full overflow-hidden rounded-2xl text-white shadow-2xl shadow-[#040d2d]/30 xl:col-start-1 xl:row-start-5"
+      {...enter(0)}
+      {...lift}
+    >
       <Image
         fill
         alt={t('bg_alt')}
@@ -162,7 +171,7 @@ async function FootballCard({ locale }: { locale: Locale }) {
         </div>
         {last ? <LastMatch liveLabel={t('live')} match={last} title={t('last_match')} /> : null}
       </div>
-    </div>
+    </motion.div>
   )
 }
 

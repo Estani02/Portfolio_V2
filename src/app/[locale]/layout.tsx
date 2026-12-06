@@ -9,6 +9,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import Background from '@/components/background/Background'
+import { ScrollProgress } from '@/components/motion/ScrollProgress'
 import { routing } from '@/i18n/routing'
 
 import Providers from '../providers'
@@ -82,9 +83,14 @@ export default async function RootLayout({ children, params }: Props) {
     // suppressHydrationWarning: next-themes agrega la clase del tema al <html> antes de hidratar
     <html suppressHydrationWarning lang={locale}>
       <body className={`${font.className} bg-[#4e54c8] text-white antialiased dark:bg-black`}>
+        {/* Sin JavaScript las tarjetas se quedarían invisibles esperando su animación de entrada */}
+        <noscript>
+          <style>{'.tile,[data-reveal]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
         <NextIntlClientProvider>
           <Providers>
             <Background />
+            <ScrollProgress />
             {children}
           </Providers>
         </NextIntlClientProvider>

@@ -12,8 +12,6 @@ const nextConfig: NextConfig = {
       // Escudos y ligas de API-Football
       { protocol: 'https', hostname: 'media.api-sports.io' },
       { protocol: 'https', hostname: 'media-*.api-sports.io' },
-      // Imágenes de los proyectos
-      { protocol: 'https', hostname: 'firebasestorage.googleapis.com' },
     ],
   },
 }

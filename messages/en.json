@@ -1,29 +1,64 @@
 {
   "metadata": {
     "title": "Estanislao Olmedo | Full Stack Developer",
-    "description": "Portfolio of Estanislao Olmedo, a Full Stack developer from Córdoba, Argentina. Projects, experience and the technologies I work with."
+    "description": "Estanislao Olmedo, Software Engineer and Full Stack developer from Córdoba, Argentina. I build real-time platforms: web, mobile and backend."
   },
   "header": {
     "position": "Full Stack Developer",
+    "tagline": "I build real-time web, mobile and backend products.",
+    "current": "Software Engineer at Global Think",
+    "cta_projects": "See projects",
+    "cta_contact": "Let's talk",
     "scroll": "Go to the about me section"
   },
   "about": {
-    "experienced": "Experienced in creating customized software solutions according to needs",
-    "enthusiastic": "I am enthusiastic about learning and exploring new technologies",
-    "capable": "Skilled in application design and development",
-    "group_projects": "Ability to work on group projects, completing them on time and in good shape",
-    "search": "Looking for challenging opportunities to continue growing in my career as a programmer"
+    "products": "I build products end to end: web, mobile and backend",
+    "realtime": "Today I develop real-time platforms like ViajáYa and Wayla",
+    "architecture": "I design event-driven architectures with WebSockets, NestJS and Google Cloud",
+    "leadership": "I've led frontend teams: standards, code reviews and mentoring",
+    "ai": "I explore AI agents and MCP servers to build better and faster"
   },
   "projects": {
     "title": "Projects",
-    "p_1": "I invite you to take a look at the work I have done.",
-    "p_2": "You will find projects of various complexities.",
-    "card_alt": "Programmer workspace",
+    "p_1": "Mobility, roadside assistance, HR tech and investments.",
+    "p_2": "Real products, in production.",
+    "subtitle": "Real products I've worked on, from frontend to backend.",
+    "featured": "Featured",
+    "more": "More projects",
     "back": "Back to home",
-    "empty": "Projects could not be loaded right now. Please try again in a while.",
-    "github": "See the code of {name} on GitHub",
-    "demo": "Open {name}",
-    "image_alt": "Screenshot of the {name} project"
+    "visit": "Visit {name}",
+    "client": "Client project",
+    "present": "present",
+    "image_alt": "Screenshot of {name}",
+    "items": {
+      "viajaya": {
+        "role": "Software Engineer · Global Think",
+        "description": "Urban and corporate mobility app built in Córdoba. I work on live tracking, dynamic trip assignment and real-time messaging, keeping riders, drivers and operators in sync with WebSockets and geolocation."
+      },
+      "wayla": {
+        "role": "Software Engineer · Global Think",
+        "description": "24/7 roadside assistance platform: towing, light mechanics, battery and fuel. I build the assistance dispatch and real-time tracking, from the moment the user asks for help until the provider finishes the job."
+      },
+      "magnetohr": {
+        "role": "Lead Frontend Developer · Roots",
+        "description": "Professional social network that combines AI and blockchain, where verified skills are represented as NFTs. I led the frontend (architecture, code reviews and mentoring) and built the Claim Page with Wagmi and Viem and the company landing page."
+      },
+      "iquo": {
+        "role": "Full Stack Developer · Minery Report",
+        "description": "Internal application to manage real estate project investments for Iquo, a company with over 30 years in the industry. I implemented JWT authentication, integrations with market analysis APIs and a dynamic, responsive UI."
+      },
+      "aginpro": {
+        "role": "Frontend Developer · Roots",
+        "description": "Internal application to manage phonographic rights and music content licenses. I built reusable components and a responsive UI, using Redux to handle complex state."
+      }
+    }
+  },
+  "skills": {
+    "label": "Technologies I use",
+    "languages": "Languages",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "tools": "Tools"
   },
   "spotify": {
     "recently": "Recently Played",
@@ -54,7 +89,7 @@
   },
   "position": {
     "title": "CURRENT POSITION",
-    "subtitle": "Software Developer"
+    "subtitle": "Software Engineer"
   },
   "certificate": {
     "label": "Soy Henry Full Stack Developer certificate",

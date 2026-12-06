@@ -16,10 +16,15 @@ const config: Config = {
           from: { opacity: '0', transform: 'translateY(100px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        rise: {
+          from: { opacity: '0', transform: 'translateY(16px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 1s ease-out both',
         'fade-up': 'fade-up 0.5s ease-out both',
+        rise: 'rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
   },

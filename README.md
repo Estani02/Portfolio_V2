@@ -56,8 +56,9 @@ git diff v1-pre-ia..ia/mejoras --stat
 - [Next.js 16](https://nextjs.org) (App Router, Turbopack) + React 19 + TypeScript
 - [next-intl 4](https://next-intl.dev) para los tres idiomas
 - Tailwind CSS 3 + CSS Modules
+- [Motion](https://motion.dev) para las animaciones (entradas al scrollear, resortes, parallax)
 - [next-themes](https://github.com/pacocoursey/next-themes) para el modo claro/oscuro
-- Datos: Spotify Web API, OpenWeather, API-Football y Firestore (lectura por REST)
+- Datos: Spotify Web API, OpenWeather y API-Football
 
 ## 🚀 Cómo correrlo
 
@@ -83,15 +84,14 @@ Están todas en [`.env.example`](.env.example). Ninguna es obligatoria: si falta
 
 - **Spotify:** si la tarjeta dice "No disponible", el `SPOTIFY_REFRESH_TOKEN` probablemente expiró o fue revocado. Hay que generar uno nuevo con el flujo _Authorization Code_ de Spotify (scope `user-read-recently-played`) y actualizarlo en Vercel.
 - **Fútbol:** el plan gratuito de API-Football puede no permitir los parámetros `last`/`next`; en ese caso la tarjeta muestra el modo "Proyecto en producción".
-- **Proyectos:** se leen de la colección `projects` de Firestore. Firebase Storage ya no sirve archivos en el plan gratuito, así que las capturas de los proyectos actuales están en `src/assets/images/projects` (ver `src/lib/projects.ts`).
+- **Proyectos:** están en [`src/data/projects.ts`](src/data/projects.ts) (antes se leían de Firestore). Las capturas van en `src/assets/images/projects` y los textos de cada idioma en `messages/*.json`, dentro de `projects.items`.
 
 ## 📦 Cómo se cargan los datos
 
-Las tarjetas de Spotify, clima, fútbol y proyectos se renderizan en el servidor y se cachean (ISR):
+Las tarjetas de Spotify, clima y fútbol se renderizan en el servidor y se cachean (ISR):
 
 | Dato                       | Se actualiza cada |
 | -------------------------- | ----------------- |
 | Spotify (página de inicio) | 1 minuto          |
 | Clima                      | 10 minutos        |
 | Partidos de Talleres       | 1 hora            |
-| Proyectos                  | 1 hora            |

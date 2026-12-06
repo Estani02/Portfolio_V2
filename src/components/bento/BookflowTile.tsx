@@ -6,8 +6,15 @@ import { Tile, TileLabel } from './Tile'
 // Papel térmico de la impresora de tickets
 const PAPER = '#f3efe4'
 
-// Renglones "impresos" del ticket: solo trazos, sin texto, para que sea un dibujo y no un dato más
-const LINES = ['w-4/5', 'w-1/2', 'w-11/12', 'w-2/3', 'w-3/4', 'w-2/5']
+// Lo que "imprime" el ticket: una venta cualquiera de un comercio argentino, en pesos
+const ITEMS = [
+  ['Yerba', '4.500'],
+  ['Alfajor', '1.200'],
+  ['Café', '2.300'],
+] as const
+const TOTAL = '$8.000'
+
+const DIVIDER = 'my-1.5 border-t border-dashed border-black/25'
 
 /**
  * Un ticket que cuelga de la impresora y se imprime de arriba hacia abajo, a saltos (como una
@@ -22,15 +29,30 @@ function Ticket() {
     >
       {/* La ranura de la impresora */}
       <div className="relative z-10 h-2 rounded-b-md bg-black/70 shadow-md shadow-black/40" />
-      <div className="-mt-1 h-full overflow-hidden px-1.5 [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]">
+      <div className="-mt-1 h-full overflow-hidden px-1.5 [mask-image:linear-gradient(to_bottom,#000_78%,transparent)]">
         <div className="motion-safe:animate-print">
-          <div className="space-y-1.5 px-2.5 pb-3 pt-3.5" style={{ backgroundColor: PAPER }}>
-            <div className="mx-auto mb-2.5 h-1.5 w-1/2 rounded-full bg-black/60" />
-            {LINES.map((width, i) => (
-              <div key={i} className={`h-1 rounded-full bg-black/15 ${width}`} />
+          <div
+            className="px-2 pb-2.5 pt-3 font-mono text-[7px] font-medium uppercase leading-[10px] text-black/60"
+            style={{ backgroundColor: PAPER }}
+          >
+            <p className="text-center text-[9px] font-bold leading-3 tracking-[0.2em] text-black/85">
+              Bookflow
+            </p>
+            <p className="text-center text-black/40">Caja 1 · #0042</p>
+            <div className={DIVIDER} />
+            {ITEMS.map(([name, price]) => (
+              <p key={name} className="flex justify-between">
+                <span>{name}</span>
+                <span>{price}</span>
+              </p>
             ))}
+            <div className={DIVIDER} />
+            <p className="flex justify-between font-bold text-black/85">
+              <span>Total</span>
+              <span>{TOTAL}</span>
+            </p>
             {/* Código de barras */}
-            <div className="mx-auto !mt-3 h-5 w-4/5 bg-[repeating-linear-gradient(90deg,#000_0_1px,transparent_1px_3px,#000_3px_5px,transparent_5px_6px,#000_6px_7px,transparent_7px_9px)] opacity-60" />
+            <div className="mx-auto mt-2 h-4 w-4/5 bg-[repeating-linear-gradient(90deg,#000_0_1px,transparent_1px_3px,#000_3px_5px,transparent_5px_6px,#000_6px_7px,transparent_7px_9px)] opacity-60" />
           </div>
           {/* Borde cortado en zigzag */}
           <div

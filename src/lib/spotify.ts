@@ -1,4 +1,5 @@
 /* eslint-disable no-console */
+import { getDeezerPreview } from './deezer'
 
 export interface RecentTrack {
   name: string
@@ -14,6 +15,7 @@ interface SpotifyTrack {
   id: string
   name: string
   preview_url: string | null
+  external_ids?: { isrc?: string }
   external_urls: { spotify: string }
   artists: { name: string }[]
   album: { images: { url: string }[] }
@@ -51,25 +53,15 @@ async function getAccessToken() {
   return data.access_token
 }
 
-// Spotify dejó de devolver `preview_url` en muchos casos; si hay clave de RapidAPI se intenta ahí
-async function getPreviewFromRapidApi(trackId: string) {
-  const key = process.env.RAPIDAPI_KEY
+/**
+ * Ruta propia que lleva a los 30 segundos en Deezer. Se chequea acá que exista (cacheado un día)
+ * para mostrar el botón de play solo cuando hay algo para escuchar.
+ */
+async function getPreviewPath(isrc?: string) {
+  if (!isrc) return null
+  const preview = await getDeezerPreview(isrc.toUpperCase(), 60 * 60 * 24)
 
-  if (!key) return null
-
-  try {
-    const res = await fetch(`https://spotify23.p.rapidapi.com/tracks/?ids=${trackId}`, {
-      headers: { 'X-RapidAPI-Key': key, 'X-RapidAPI-Host': 'spotify23.p.rapidapi.com' },
-      next: { revalidate: 60 * 60 * 24 },
-    })
-
-    if (!res.ok) return null
-    const data = (await res.json()) as { tracks?: (SpotifyTrack | null)[] }
-
-    return data.tracks?.[0]?.preview_url ?? null
-  } catch {
-    return null
-  }
+  return preview ? `/api/preview/${isrc.toUpperCase()}` : null
 }
 
 export async function getRecentTrack(): Promise<RecentTrack | null> {
@@ -100,7 +92,7 @@ export async function getRecentTrack(): Promise<RecentTrack | null> {
       artist: track.artists.map((a) => a.name).join(', '),
       url: track.external_urls.spotify,
       cover: track.album.images[0]?.url ?? null,
-      previewUrl: track.preview_url ?? (await getPreviewFromRapidApi(track.id)),
+      previewUrl: track.preview_url ?? (await getPreviewPath(track.external_ids?.isrc)),
       playedAt: item.played_at,
     }
   } catch (error) {

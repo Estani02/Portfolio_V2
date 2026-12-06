@@ -3,10 +3,10 @@ import type { Locale } from '@/i18n/routing'
 import { setRequestLocale } from 'next-intl/server'
 
 import AboutTile from '@/components/bento/AboutTile'
+import BookflowTile from '@/components/bento/BookflowTile'
 import CertificateTile from '@/components/bento/CertificateTile'
 import ContactTile from '@/components/bento/ContactTile'
 import ExperienceTile from '@/components/bento/ExperienceTile'
-import FootballTile from '@/components/bento/FootballTile'
 import IntroTile from '@/components/bento/IntroTile'
 import ProjectTile from '@/components/bento/ProjectTile'
 import SettingsTile from '@/components/bento/SettingsTile'
@@ -51,7 +51,7 @@ const LAYOUT = {
   spotify: 'col-span-2 lg:col-start-3 lg:row-start-4',
   weather: 'aspect-square lg:aspect-auto lg:col-start-3 lg:row-start-5',
   settings: 'aspect-square lg:aspect-auto lg:col-start-4 lg:row-start-5',
-  football: 'col-span-2 min-h-56 lg:min-h-0 lg:col-span-1 lg:col-start-1 lg:row-start-5',
+  bookflow: 'col-span-2 min-h-56 lg:min-h-0 lg:col-span-1 lg:col-start-1 lg:row-start-5',
   certificate: 'col-span-2 min-h-48 lg:min-h-0 lg:col-span-1 lg:col-start-2 lg:row-start-5',
 }
 
@@ -81,7 +81,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <SpotifyTile className={LAYOUT.spotify} delay={0.12} />
         <WeatherTile className={LAYOUT.weather} delay={0.06} locale={locale} />
         <SettingsTile className={LAYOUT.settings} delay={0.18} />
-        <FootballTile className={LAYOUT.football} locale={locale} />
+        <BookflowTile className={LAYOUT.bookflow} />
         <CertificateTile className={LAYOUT.certificate} delay={0.12} />
       </SpotlightGrid>
     </main>

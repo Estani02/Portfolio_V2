@@ -7,9 +7,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // Portadas de Spotify
       { protocol: 'https', hostname: 'i.scdn.co' },
-      // Escudos y ligas de API-Football
-      { protocol: 'https', hostname: 'media.api-sports.io' },
-      { protocol: 'https', hostname: 'media-*.api-sports.io' },
     ],
   },
 }

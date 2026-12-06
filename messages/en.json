@@ -109,14 +109,6 @@
   "languages": {
     "label": "Language"
   },
-  "football": {
-    "next_match": "Talleres next match",
-    "last_match": "Last match",
-    "live": "LIVE",
-    "in_production": "Project in production",
-    "bg_alt": "Talleres crest, Estanislao's team",
-    "players_alt": "Talleres players"
-  },
   "certificate": {
     "label": "Soy Henry Full Stack Developer certificate",
     "image_alt": "Programmer certificate"
@@ -129,9 +121,18 @@
   },
   "not_found": {
     "title": "Page not found",
-    "back": "Back to home"
+    "back": "Back to home",
+    "detail": "Maybe I'm still coding it.",
+    "illustration_alt": "Pixel art of a person coding at a desk full of Mario toys"
   },
   "terminal": {
     "attitude": "attitude"
+  },
+  "bookflow": {
+    "label": "In development",
+    "description": "Point of sale for Argentine shops that keeps selling offline.",
+    "status": "Now: technical foundation",
+    "progress": "v1 progress: planning is done and the technical foundation is next (phase 2 of 6)",
+    "ticket_status": "In progress"
   }
 }

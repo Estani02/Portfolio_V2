@@ -109,14 +109,6 @@
   "languages": {
     "label": "Idioma"
   },
-  "football": {
-    "next_match": "Próximo partido de Talleres",
-    "last_match": "Último partido",
-    "live": "EN VIVO",
-    "in_production": "Proyecto en producción",
-    "bg_alt": "Escudo de Talleres, equipo de Estanislao",
-    "players_alt": "Jugadores de Talleres"
-  },
   "certificate": {
     "label": "Certificado de Full Stack Developer de Soy Henry",
     "image_alt": "Certificado de programador"
@@ -129,9 +121,18 @@
   },
   "not_found": {
     "title": "Página no encontrada",
-    "back": "Volver al inicio"
+    "back": "Volver al inicio",
+    "detail": "Capaz todavía la estoy programando.",
+    "illustration_alt": "Ilustración en pixel art de una persona programando en un escritorio lleno de juguetes de Mario"
   },
   "terminal": {
     "attitude": "actitud"
+  },
+  "bookflow": {
+    "label": "En desarrollo",
+    "description": "Punto de venta para comercios argentinos que sigue vendiendo sin internet.",
+    "status": "Ahora: base técnica",
+    "progress": "Avance de la v1: la planificación está lista y ahora va la base técnica (fase 2 de 6)",
+    "ticket_status": "En curso"
   }
 }

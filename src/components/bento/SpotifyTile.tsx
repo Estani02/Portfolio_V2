@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { FaSpotify } from 'react-icons/fa6'
 import { LuRadioTower } from 'react-icons/lu'
 
+import { MarqueeText } from '@/components/Spotify/MarqueeText'
 import { PlayedAgo } from '@/components/Spotify/PlayedAgo'
 import { PreviewSong } from '@/components/Spotify/PreviewSong'
 import { getRecentTrack } from '@/lib/spotify'
@@ -16,6 +17,10 @@ const PRIMARY = 'bg-[#1ed760] text-black hover:brightness-110'
 // El botón de play avisa con `data-status=error` cuando la vista previa no carga
 const PRIMARY_ON_ERROR =
   'group-has-[[data-status=error]]:border-transparent group-has-[[data-status=error]]:bg-[#1ed760] group-has-[[data-status=error]]:text-black'
+
+// Subrayado que se dibuja de izquierda a derecha al pasar el mouse por el título (o al enfocarlo)
+const UNDERLINE =
+  'inline-block bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-1 transition-[background-size] duration-300 ease-out group-hover/title:bg-[length:100%_2px] group-focus-visible/title:bg-[length:100%_2px]'
 
 // Surcos del vinilo
 const GROOVES = 'repeating-radial-gradient(circle, #111 0 1.5px, #1b1b1b 1.5px 3px)'
@@ -111,16 +116,16 @@ export default async function SpotifyTile({
           <>
             <div className="min-w-0">
               <a
-                className="line-clamp-2 text-lg font-bold leading-tight hover:underline sm:text-xl xl:text-2xl"
+                className="group/title block text-lg font-bold leading-tight sm:text-xl xl:text-2xl"
                 data-track="spotify_open"
                 href={track.url}
                 rel="noopener noreferrer"
                 target="_blank"
                 title={track.name}
               >
-                {track.name}
+                <MarqueeText text={track.name} textClassName={UNDERLINE} />
               </a>
-              <p className="mt-1 truncate text-sm text-white/60">{track.artist}</p>
+              <MarqueeText className="mt-1 text-sm text-white/60" text={track.artist} />
             </div>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">

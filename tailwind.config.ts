@@ -36,6 +36,11 @@ const config: Config = {
           '0%, 24%, 100%': { opacity: '0' },
           '4%, 12%': { opacity: '1' },
         },
+        // Igual que marquee-x, pero quieto al principio de cada vuelta para poder leer el comienzo
+        'marquee-hold': {
+          '0%, 15%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
         // Ondas de la vista previa cuando el navegador no deja leer el audio real
         eq: {
           from: { transform: 'scaleY(0.2)' },
@@ -47,6 +52,7 @@ const config: Config = {
         'fade-up': 'fade-up 0.5s ease-out both',
         rise: 'rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both',
         'marquee-x': 'marquee-x var(--marquee-duration, 40s) linear infinite',
+        'marquee-hold': 'marquee-hold var(--marquee-duration, 12s) linear infinite',
         // Los dos duran un ciclo completo; el retraso de cada nodo y tramo los encadena
         signal: 'signal 6s linear infinite backwards',
         node: 'node 6s ease-out infinite',

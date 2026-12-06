@@ -146,10 +146,9 @@ export default async function SpotifyTile({
                 />
               ) : null}
               {/* Sin vista previa (o si falla al darle play) este link pasa a ser la acción principal.
-                  En mobile va abajo: así la hora y las ondas comparten la línea del play y la
-                  tarjeta no cambia de alto al darle play */}
+                  En mobile no va: el título ya lleva a Spotify y la tarjeta queda más compacta */}
               <a
-                className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition max-sm:order-last ${
+                className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition max-sm:hidden ${
                   track.previewUrl
                     ? `border border-white/20 text-white hover:bg-white/10 ${PRIMARY_ON_ERROR}`
                     : PRIMARY

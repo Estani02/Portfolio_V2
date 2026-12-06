@@ -92,11 +92,16 @@
   },
   "spotify": {
     "recently": "Last played",
-    "unavailable": "Not available",
     "open": "Open in Spotify",
     "play": "Play preview",
     "pause": "Pause preview",
-    "cover_alt": "Cover of {name}"
+    "cover_alt": "Cover of {name}",
+    "listen": "Listen on Spotify",
+    "loading": "Loading preview",
+    "no_preview": "No preview",
+    "offline_title": "No signal from Spotify",
+    "offline_detail": "Couldn't load the last track. Try again in a bit.",
+    "profile": "My Spotify profile"
   },
   "theme": {
     "toggle": "Switch between light and dark theme"

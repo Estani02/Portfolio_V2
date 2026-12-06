@@ -82,7 +82,7 @@ pnpm dev
 
 Están todas en [`.env.example`](.env.example). Ninguna es obligatoria: si falta una, la tarjeta correspondiente muestra un estado alternativo en vez de romperse.
 
-- **Spotify:** si la tarjeta dice "No disponible", el `SPOTIFY_REFRESH_TOKEN` probablemente expiró o fue revocado. Hay que generar uno nuevo con el flujo _Authorization Code_ de Spotify (scope `user-read-recently-played`) y actualizarlo en Vercel.
+- **Spotify:** si la tarjeta dice "Sin señal de Spotify", el `SPOTIFY_REFRESH_TOKEN` probablemente expiró o fue revocado. Hay que generar uno nuevo con el flujo _Authorization Code_ de Spotify (scope `user-read-recently-played`) y actualizarlo en Vercel. La vista previa de 30 s sale de Deezer (Spotify ya no la da): `/api/preview/<isrc>` busca el mismo tema por ISRC y redirige al audio.
 - **Fútbol:** el plan gratuito de API-Football puede no permitir los parámetros `last`/`next`; en ese caso la tarjeta muestra el modo "Proyecto en producción".
 - **Proyectos:** están en [`src/data/projects.ts`](src/data/projects.ts) (antes se leían de Firestore). Las capturas van en `src/assets/images/projects` y los textos de cada idioma en `messages/*.json`, dentro de `projects.items`.
 

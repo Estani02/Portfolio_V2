@@ -92,11 +92,16 @@
   },
   "spotify": {
     "recently": "Último tema",
-    "unavailable": "No disponible",
     "open": "Abrir en Spotify",
     "play": "Reproducir vista previa",
     "pause": "Pausar vista previa",
-    "cover_alt": "Portada de {name}"
+    "cover_alt": "Portada de {name}",
+    "listen": "Escuchar en Spotify",
+    "loading": "Cargando vista previa",
+    "no_preview": "Sin vista previa",
+    "offline_title": "Sin señal de Spotify",
+    "offline_detail": "No pude traer el último tema. Probá de nuevo en un rato.",
+    "profile": "Mi perfil en Spotify"
   },
   "theme": {
     "toggle": "Cambiar entre tema claro y oscuro"

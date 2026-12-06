@@ -21,7 +21,8 @@ function format(date: string, locale: string) {
     if (Math.abs(seconds) >= size) return rtf.format(Math.trunc(seconds / size), unit)
   }
 
-  return rtf.format(0, 'minute')
+  // "ahora" / "now" / "agora" (con minutos diría "este minuto")
+  return rtf.format(0, 'second')
 }
 
 /**

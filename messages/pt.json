@@ -92,11 +92,16 @@
   },
   "spotify": {
     "recently": "Última faixa",
-    "unavailable": "Indisponível",
     "open": "Abrir no Spotify",
     "play": "Reproduzir prévia",
     "pause": "Pausar prévia",
-    "cover_alt": "Capa de {name}"
+    "cover_alt": "Capa de {name}",
+    "listen": "Ouvir no Spotify",
+    "loading": "Carregando prévia",
+    "no_preview": "Sem prévia",
+    "offline_title": "Sem sinal do Spotify",
+    "offline_detail": "Não consegui carregar a última faixa. Tente de novo daqui a pouco.",
+    "profile": "Meu perfil no Spotify"
   },
   "theme": {
     "toggle": "Alternar entre tema claro e escuro"

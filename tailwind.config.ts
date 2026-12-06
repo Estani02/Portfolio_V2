@@ -36,6 +36,11 @@ const config: Config = {
           '0%, 24%, 100%': { opacity: '0' },
           '4%, 12%': { opacity: '1' },
         },
+        // Ondas de la vista previa cuando el navegador no deja leer el audio real
+        eq: {
+          from: { transform: 'scaleY(0.2)' },
+          to: { transform: 'scaleY(1)' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 1s ease-out both',

@@ -1,15 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
-import React from 'react'
-import { ThemeProvider } from 'next-themes'
-import { GoogleAnalytics } from 'nextjs-google-analytics'
 
-function Providers({ children }: { children: any }) {
+import { ThemeProvider } from 'next-themes'
+
+function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <GoogleAnalytics trackPageViews />
-      <ThemeProvider attribute="class">{children}</ThemeProvider>
-    </>
+    <ThemeProvider disableTransitionOnChange attribute="class">
+      {children}
+    </ThemeProvider>
   )
 }
 

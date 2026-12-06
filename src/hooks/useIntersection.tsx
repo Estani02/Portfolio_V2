@@ -1,32 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
 
-export default function useIntersection(options = {}, executeOnce = false) {
+/**
+ * Devuelve `isIntersecting` cuando el elemento entra en pantalla.
+ * Con `once` deja de observar después de la primera vez.
+ */
+export default function useIntersection<T extends Element = HTMLSpanElement>(
+  threshold = 0.5,
+  once = false,
+) {
   const [isIntersecting, setIsIntersecting] = useState(false)
-  const elementRef = useRef<HTMLSpanElement>(null)
+  const elementRef = useRef<T>(null)
 
   useEffect(() => {
     const element = elementRef.current
 
-    const observer = new IntersectionObserver((entries) => {
-      if (executeOnce && isIntersecting) {
-        return
-      }
+    if (!element) return
 
-      entries.forEach((entry) => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return
         setIsIntersecting(entry.isIntersecting)
-      })
-    }, options)
+        if (once && entry.isIntersecting) observer.disconnect()
+      },
+      { threshold },
+    )
 
-    if (element) {
-      observer.observe(element)
-    }
+    observer.observe(element)
 
-    return () => {
-      if (element) {
-        observer.unobserve(element)
-      }
-    }
-  }, [options, executeOnce, isIntersecting])
+    return () => observer.disconnect()
+  }, [threshold, once])
 
   return { elementRef, isIntersecting }
 }

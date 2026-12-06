@@ -1,6 +1,14 @@
 .svg_cont {
-  width: 256px;
-  height: 256px;
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .svg_cont {
+    width: 256px;
+    height: 256px;
+  }
 }
 
 /* SMOKE */
@@ -15,9 +23,16 @@
 }
 
 @keyframes smoke {
-  0% { stroke-dasharray: 0, 10; }
-  50% { stroke-dasharray: 10, 0; }
-  100% { stroke-dasharray: 10, 0; opacity: 0; }
+  0% {
+    stroke-dasharray: 0, 10;
+  }
+  50% {
+    stroke-dasharray: 10, 0;
+  }
+  100% {
+    stroke-dasharray: 10, 0;
+    opacity: 0;
+  }
 }
 
 /* WRITING */
@@ -42,6 +57,12 @@
 }
 
 @keyframes writing {
-  0% { width: 0px; opacity: 1;}
-  100% { width: 14px; opacity: 1;}
+  0% {
+    width: 0px;
+    opacity: 1;
+  }
+  100% {
+    width: 14px;
+    opacity: 1;
+  }
 }

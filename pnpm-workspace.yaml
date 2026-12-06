@@ -1,0 +1,4 @@
+# Estas dependencias traen binarios precompilados; no necesitan correr scripts de instalación.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false

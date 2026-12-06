@@ -1,4 +1,6 @@
-import { useTranslations } from 'next-intl'
+import type { Locale } from '@/i18n/routing'
+
+import { setRequestLocale } from 'next-intl/server'
 
 import Header from '@/components/Header'
 import MeetCard from '@/components/MeetCard'
@@ -11,47 +13,53 @@ import EmailCard from '@/components/EmailCard'
 import GitHubCard from '@/components/GitHubCard'
 import ProjectsCard from '@/components/ProjectsCard'
 import ThemesCard from '@/components/ThemesCard'
-import LanguagueCard from '@/components/LanguagueCard'
+import LanguageCard from '@/components/LanguageCard'
 import SkillsCard from '@/components/SkillsCard'
 import FootballCard from '@/components/FootballCard'
 import ExperienceCard from '@/components/ExperienceCard'
-import TerminalCard from '@/components/Terminal/TerminalCard'
 import PositionCard from '@/components/PositionCard'
 
-export default function Home() {
-  const t = useTranslations('spotify')
-  const t2 = useTranslations('football')
+// La página se regenera en segundo plano como mucho una vez por minuto (Spotify).
+// Clima, fútbol y proyectos tienen su propia caché más larga.
+export const revalidate = 60
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = (await params) as { locale: Locale }
+
+  setRequestLocale(locale)
 
   return (
-    <main className="relative m-[20px] flex flex-col gap-[80px] xl:m-[50px]">
-      <p className="absolute right-0 top-0 text-xs text-[#ffffff77] md:text-sm">BETA</p>
+    <main className="relative mx-4 my-5 flex flex-col gap-20 sm:mx-5 xl:m-[50px]">
+      <p className="absolute right-0 top-0 text-xs text-white/50 md:text-sm">BETA</p>
       <Header />
+      {/*
+        Mobile: 2 columnas · Tablet: 3 columnas · Escritorio (xl): grilla 4x5 con posiciones fijas.
+        El orden del HTML es el orden en mobile; en xl cada tarjeta se ubica con col-start/row-start.
+      */}
       <div
-        className="grid w-full grid-cols-3 gap-4 xl:grid-cols-4 xl:grid-rows-5 xl:gap-8"
+        className="grid w-full scroll-mt-5 grid-flow-row-dense grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4 xl:grid-rows-5 xl:gap-8"
         id="about"
       >
-        <ThemesCard />
         <div className="col-span-2 flex items-end justify-center xl:col-start-2 xl:row-start-1">
-          <SpotifyCard translated_text={t('recently')} />
+          <SpotifyCard />
         </div>
-        <LanguagueCard />
+        <ThemesCard />
+        <LanguageCard />
         <AboutMe />
-        <ProjectsCard />
         <LinkedinCard />
-        <div className="grid max-h-[333px] grid-rows-2 gap-5 xl:col-start-2 xl:row-start-3">
+        <GitHubCard />
+        {/* En xl el mail y la reunión van apilados en una misma celda; en mobile son dos tarjetas */}
+        <div className="contents xl:col-start-2 xl:row-start-3 xl:grid xl:max-h-[333px] xl:grid-rows-2 xl:gap-5">
           <EmailCard />
           <MeetCard />
         </div>
-        <GitHubCard />
-        <WeatherCard />
+        <ProjectsCard />
+        <WeatherCard locale={locale} />
         <ExperienceCard />
-        <SkillsCard />
-        <FootballCard
-          translated_text={{ last_match: t2('last_match'), next_match: t2('next_match') }}
-        />
-        {/* <TerminalCard /> */}
-        <CertificateCard />
         <PositionCard />
+        <SkillsCard />
+        <FootballCard locale={locale} />
+        <CertificateCard />
       </div>
     </main>
   )

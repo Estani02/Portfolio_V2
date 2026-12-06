@@ -1,38 +1,76 @@
 {
+  "metadata": {
+    "title": "Estanislao Olmedo | Desenvolvedor Full Stack",
+    "description": "Portfólio de Estanislao Olmedo, desenvolvedor Full Stack de Córdoba, Argentina. Projetos, experiência e tecnologias com as quais trabalho."
+  },
   "header": {
-    "name": "Estanisloa Olmedo",
-    "positon": "Desenvolvedor Full Stack"
+    "position": "Desenvolvedor Full Stack",
+    "scroll": "Ir para a seção sobre mim"
   },
   "about": {
     "experienced": "Experiente na criação de soluções de software personalizadas de acordo com as necessidades",
-    "enthusiastic": "Estou entusiasmado com a aprendizagem e a exploração de novas tecnologias",
-    "capable": "Capacitado no design e desenvolvimento de aplicações",
-    "group_projects":"Capacidade de trabalhar em projetos de grupo, concluindo-os em tempo hábil",
-    "search":"Em busca de oportunidades desafiadoras para continuar crescendo em minha carreira como programador"
+    "enthusiastic": "Estou entusiasmado em aprender e explorar novas tecnologias",
+    "capable": "Habilidoso em design e desenvolvimento de aplicações",
+    "group_projects": "Habilidade para trabalhar em projetos em grupo, concluindo-os dentro do prazo e da forma adequada",
+    "search": "Em busca de oportunidades desafiadoras para continuar crescendo em minha carreira como programador"
   },
   "projects": {
     "title": "Projetos",
     "p_1": "Convido você a dar uma olhada nos trabalhos que realizei.",
-    "p_2": "Você encontrará projetos de diversas complexidades."
+    "p_2": "Você encontrará projetos de diversas complexidades.",
+    "card_alt": "Espaço de trabalho de programador",
+    "back": "Voltar ao início",
+    "empty": "Não foi possível carregar os projetos agora. Tente novamente mais tarde.",
+    "github": "Ver o código de {name} no GitHub",
+    "demo": "Abrir {name}",
+    "image_alt": "Captura de tela do projeto {name}"
   },
   "spotify": {
-    "recently": "Ouvi Recentemente"
+    "recently": "Ouvido Recentemente",
+    "unavailable": "Indisponível",
+    "play": "Reproduzir prévia",
+    "pause": "Pausar prévia",
+    "cover_alt": "Capa de {name}"
   },
-  "certifcate": {
-    "title": "Desenvolvedor Full Stack"
+  "theme": {
+    "toggle": "Alternar entre tema claro e escuro"
+  },
+  "languages": {
+    "label": "Idioma"
   },
   "exp": {
     "title": "ANOS DE EXPERIÊNCIA"
   },
   "football": {
-    "next_match": "Projeto em produção",
-    "last_match": "Último jogo"
+    "next_match": "Próximo jogo do Talleres",
+    "last_match": "Último jogo",
+    "live": "AO VIVO",
+    "in_production": "Projeto em produção",
+    "bg_alt": "Escudo do Talleres, time do Estanislao",
+    "players_alt": "Jogadores do Talleres"
+  },
+  "weather": {
+    "icon_alt": "Ícone do clima atual"
+  },
+  "position": {
+    "title": "POSIÇÃO ATUAL",
+    "subtitle": "Desenvolvedor de Software"
+  },
+  "certificate": {
+    "label": "Certificado de Full Stack Developer da Soy Henry",
+    "image_alt": "Certificado de programador"
+  },
+  "social": {
+    "linkedin": "Perfil do LinkedIn",
+    "github": "Perfil do GitHub",
+    "email": "Enviar um e-mail",
+    "meet": "Agendar uma reunião"
+  },
+  "not_found": {
+    "title": "Página não encontrada",
+    "back": "Voltar ao início"
   },
   "terminal": {
     "attitude": "atitude"
-  },
-  "position": {
-    "title": "POSIÇÃO REAL",
-    "subtitle": "Desenvolvedor Software"
   }
 }

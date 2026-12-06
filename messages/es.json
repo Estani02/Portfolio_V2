@@ -1,38 +1,76 @@
 {
+  "metadata": {
+    "title": "Estanislao Olmedo | Desarrollador Full Stack",
+    "description": "Portfolio de Estanislao Olmedo, desarrollador Full Stack de Córdoba, Argentina. Proyectos, experiencia y tecnologías con las que trabajo."
+  },
   "header": {
-    "name": "Estanisloa Olmedo",
-    "positon": "Desarrollador Full Stack"
+    "position": "Desarrollador Full Stack",
+    "scroll": "Ir a la sección sobre mí"
   },
   "about": {
     "experienced": "Experimentado en la creación de soluciones de software personalizada según las necesidades",
     "enthusiastic": "Me entusiasma el aprendizaje y la exploración de nuevas tecnologías",
     "capable": "Capacitado en el diseño y desarrollo de aplicaciones",
-    "group_projects":"Habilidad de trabajar en proyectos grupales, cumpliéndolos en tiempo y forma",
-    "search":"En busca de oportunidades desafiantes para seguir creciendo en mi carrera como programador"
+    "group_projects": "Habilidad de trabajar en proyectos grupales, cumpliéndolos en tiempo y forma",
+    "search": "En busca de oportunidades desafiantes para seguir creciendo en mi carrera como programador"
   },
   "projects": {
     "title": "Proyectos",
     "p_1": "Te invito a que eches un vistazo a los trabajos que he realizado.",
-    "p_2": "Vas a encontrar proyectos de diversas complejidades."
+    "p_2": "Vas a encontrar proyectos de diversas complejidades.",
+    "card_alt": "Espacio de trabajo de programador",
+    "back": "Volver al inicio",
+    "empty": "No se pudieron cargar los proyectos en este momento. Probá de nuevo en un rato.",
+    "github": "Ver el código de {name} en GitHub",
+    "demo": "Abrir {name}",
+    "image_alt": "Captura del proyecto {name}"
   },
   "spotify": {
-    "recently": "Escuchado Recientemente"
+    "recently": "Escuchado Recientemente",
+    "unavailable": "No disponible",
+    "play": "Reproducir vista previa",
+    "pause": "Pausar vista previa",
+    "cover_alt": "Portada de {name}"
   },
-  "certifcate": {
-    "title": "Programador Full Stack"
+  "theme": {
+    "toggle": "Cambiar entre tema claro y oscuro"
+  },
+  "languages": {
+    "label": "Idioma"
   },
   "exp": {
     "title": "AÑOS DE EXPERIENCIA"
   },
   "football": {
-    "next_match": "Proyecto en producción",
-    "last_match": "Último partido"
+    "next_match": "Próximo partido de Talleres",
+    "last_match": "Último partido",
+    "live": "EN VIVO",
+    "in_production": "Proyecto en producción",
+    "bg_alt": "Escudo de Talleres, equipo de Estanislao",
+    "players_alt": "Jugadores de Talleres"
   },
-  "terminal": {
-    "attitude": "actitud"
+  "weather": {
+    "icon_alt": "Ícono del clima actual"
   },
   "position": {
     "title": "POSICIÓN ACTUAL",
     "subtitle": "Desarrollador de Software"
+  },
+  "certificate": {
+    "label": "Certificado de Full Stack Developer de Soy Henry",
+    "image_alt": "Certificado de programador"
+  },
+  "social": {
+    "linkedin": "Perfil de LinkedIn",
+    "github": "Perfil de GitHub",
+    "email": "Enviar un email",
+    "meet": "Agendar una reunión"
+  },
+  "not_found": {
+    "title": "Página no encontrada",
+    "back": "Volver al inicio"
+  },
+  "terminal": {
+    "attitude": "actitud"
   }
 }

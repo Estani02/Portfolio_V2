@@ -55,45 +55,45 @@
 }
 
 .container li {
-	position: absolute;
-	list-style: none;
-	width: 3px;
-	height: 3px;
-	border-radius: 100%;
-	background-color:#fff;
-	transform: rotate(45deg);
+  position: absolute;
+  list-style: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 100%;
+  background-color: #fff;
+  transform: rotate(45deg);
 }
 
 .container li:nth-child(1) {
-  top:30%;
-  left:65%;
+  top: 30%;
+  left: 65%;
 }
 
 .container li:nth-child(2) {
-  top:35%;
-  left:53%;
+  top: 35%;
+  left: 53%;
 }
 
 .container li:nth-child(3) {
   opacity: 0;
-  top:20%;
-  left:75%;
-  width:2px;
+  top: 20%;
+  left: 75%;
+  width: 2px;
   height: 2px;
   animation: meteor 1.5s infinite linear;
   animation-delay: 0.6s;
 }
 
 .container li:nth-child(4) {
-  top:5%;
-  left:50%;
+  top: 5%;
+  left: 50%;
 }
 
 .container li:nth-child(5) {
   opacity: 0;
-  top:20%;
-  left:55%;
-  width:1px;
+  top: 20%;
+  left: 55%;
+  width: 1px;
   height: 15px;
   animation: meteor 1.5s infinite linear;
 }
@@ -124,34 +124,33 @@
   }
 }
 
-@keyframes meteor{
-    10%{
-      opacity: 1;
-    }
-    80%{
-      left:10%;
-      top:75%;
-      opacity: 0;
-    }
+@keyframes meteor {
+  10% {
+    opacity: 1;
+  }
+  80% {
+    left: 10%;
+    top: 75%;
+    opacity: 0;
+  }
 }
 
 @media (min-width: 768px) {
-
-  .container{
+  .container {
     width: 250px;
     height: 250px;
   }
 
-  .cloud{
+  .cloud {
     width: 250px;
   }
 
-  .leftFrontMoon{
+  .leftFrontMoon {
     width: 65px;
     height: 65px;
   }
 
-  .rightFrontMoon{
+  .rightFrontMoon {
     width: 45px;
     height: 45px;
     margin-left: -25px;
@@ -161,5 +160,4 @@
     width: 120px;
     height: 120px;
   }
-
 }

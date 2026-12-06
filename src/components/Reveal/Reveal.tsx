@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-plus-operands */
 'use client'
 
 import useIntersection from '@/hooks/useIntersection'
@@ -7,22 +6,27 @@ import styles from './Reveal.module.css'
 
 const COLOR_LIST = ['#7f00ff', '#ff00ff', '#0000ff', '#007fff', '#00ffff']
 
-function Reveal({ content }: { content: string }) {
-  const { elementRef, isIntersecting } = useIntersection(
-    {
-      threshold: 0.5,
-    },
-    true,
-  )
+// El color sale del texto (siempre el mismo), así servidor y navegador renderizan igual.
+// Antes se usaba Math.random() y React marcaba un error de hidratación.
+function colorFor(text: string) {
+  let hash = 0
 
-  function getRandomNumber() {
-    return Math.floor(Math.random() * 5)
-  }
+  for (const char of text) hash = (hash * 31 + char.charCodeAt(0)) | 0
+
+  return COLOR_LIST[Math.abs(hash) % COLOR_LIST.length]
+}
+
+function Reveal({ content }: { content: string }) {
+  const { elementRef, isIntersecting } = useIntersection(0.5, true)
 
   return (
-    <span ref={elementRef} className={styles.reveal + ' ' + (isIntersecting ? styles.loaded : '')}>
-      <div className={styles.cover} style={{ backgroundColor: COLOR_LIST[getRandomNumber()] }} />
-      <p className={`${styles.text} dark:text-white`}>{content}</p>
+    <span ref={elementRef} className={`${styles.reveal} ${isIntersecting ? styles.loaded : ''}`}>
+      <span
+        aria-hidden="true"
+        className={styles.cover}
+        style={{ backgroundColor: colorFor(content) }}
+      />
+      <span className={`${styles.text} dark:text-white`}>{content}</span>
     </span>
   )
 }

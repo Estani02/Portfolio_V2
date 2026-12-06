@@ -1,57 +1,52 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-import React, { useRef, useEffect, useState } from 'react'
+'use client'
 
-import Loader from '@/assets/Loader/Loader'
+import { useEffect, useRef, useState } from 'react'
 
 import s from './Marquee.module.css'
 
-export function Marquee({
-  text,
-  loading,
-  link,
-}: {
-  text: string | undefined
-  loading: boolean
-  link: string | undefined
-}) {
+/**
+ * Muestra el texto en una línea. Si no entra, lo desplaza de ida y vuelta
+ * exactamente lo que sobra (se recalcula si cambia el tamaño de la tarjeta).
+ */
+export function Marquee({ text, link }: { text: string; link: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const [isTextOverflowing, setIsTextOverflowing] = useState(false)
-  const [isTextExtraOverflowing, setIsTextExtraOverflowing] = useState(false)
+  const textRef = useRef<HTMLAnchorElement>(null)
+  const [overflow, setOverflow] = useState(0)
 
   useEffect(() => {
     const container = containerRef.current
+    const content = textRef.current
 
-    if (container) {
-      const isOverflowing = container.scrollWidth > container.clientWidth
-      const isExtraOverflowing = container.scrollWidth > 400
+    if (!container || !content) return
 
-      setIsTextOverflowing(isOverflowing)
-      setIsTextExtraOverflowing(isExtraOverflowing)
-    }
+    const measure = () => setOverflow(Math.max(0, content.scrollWidth - container.clientWidth))
+    const observer = new ResizeObserver(measure)
+
+    observer.observe(container)
+    measure()
+
+    return () => observer.disconnect()
   }, [text])
 
   return (
-    <div ref={containerRef} className={s.marqueeContainer}>
-      <div
-        className={`${
-          isTextExtraOverflowing
-            ? s.extraMarque
-            : isTextOverflowing
-            ? s.marquee
-            : ` w-fit whitespace-nowrap md:m-0`
+    <div ref={containerRef} className="relative w-full overflow-hidden py-2 md:py-3">
+      <a
+        ref={textRef}
+        className={`link inline-block whitespace-nowrap text-sm font-bold text-white md:text-base ${
+          overflow > 0 ? s.marquee : ''
         }`}
+        href={link}
+        rel="noopener noreferrer"
+        style={
+          {
+            '--marquee-distance': `-${overflow}px`,
+            '--marquee-duration': `${Math.max(6, overflow / 15)}s`,
+          } as React.CSSProperties
+        }
+        target="_blank"
       >
-        <a
-          className={`text-white ${
-            loading ? 'w-full text-sm md:text-base' : 'link w-full text-sm md:text-base'
-          }`}
-          href={loading ? undefined : link}
-          rel="noopener"
-          target="_blank"
-        >
-          {loading ? <Loader /> : text}
-        </a>
-      </div>
+        {text}
+      </a>
     </div>
   )
 }

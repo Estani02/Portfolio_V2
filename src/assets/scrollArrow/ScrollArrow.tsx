@@ -1,11 +1,9 @@
-import React from 'react'
-
 import s from './ScrollArrow.module.css'
 
-function ScrollArrow() {
+function ScrollArrow({ label }: { label: string }) {
   return (
     <div className={s.container}>
-      <a className={s.link} href="#about">
+      <a aria-label={label} className={s.link} href="#about">
         <div className={s.chevron} />
         <div className={s.chevron} />
         <div className={s.chevron} />

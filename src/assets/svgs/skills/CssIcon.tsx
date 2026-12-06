@@ -15,14 +15,10 @@ function CssIcon(props: SVGProps<SVGSVGElement>) {
         fill="#fff"
         fillOpacity={0.612}
         fillRule="evenodd"
-        fontFamily="none"
-        fontSize="none"
-        fontWeight="none"
         strokeMiterlimit={10}
         style={{
           mixBlendMode: 'normal',
         }}
-        textAnchor="none"
         transform="scale(5.12)"
       />
     </svg>

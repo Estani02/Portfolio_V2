@@ -1,191 +1,167 @@
-/* eslint-disable import/order */
-/* eslint-disable @typescript-eslint/no-unnecessary-condition */
-'use client'
-import type { RootFootball } from '@/interfaces/football_api'
-
-import Image from 'next/image'
-import React, { useEffect, useState } from 'react'
-import axios from 'axios'
-import useSWR from 'swr'
-
 import '@/assets/LiveIcon.css'
 
-import { useLocale } from 'next-intl'
+import type { Locale } from '@/i18n/routing'
+import type { Match } from '@/lib/football'
+
+import Image from 'next/image'
+import { getTranslations } from 'next-intl/server'
 
 import players from '@/assets/images/Talleres-min.png'
 import bg from '@/assets/images/bg_talleres.jpg'
 import mario from '@/assets/images/mario.gif'
-import { updateCountdown } from '@/utils/updateCountdown'
-import { convertDateTime } from '@/utils/convertDateTime'
+import { getMatches, isLive } from '@/lib/football'
 
-function FootballCard({
-  translated_text,
-}: {
-  translated_text: { last_match: string; next_match: string }
-}) {
-  const locale = useLocale()
-  const [countdown, setCountdown] = useState(1000000)
-  const [hoverCard, setHoverCard] = useState(false)
-  const [date, setDate] = useState({
-    day: {
-      es: '',
-      en: '',
-    },
-    time: '',
-  })
+const DATE_LOCALE: Record<Locale, string> = { es: 'es-AR', en: 'en-US', pt: 'pt-BR' }
 
-  const { data } = useSWR(
-    '/api/football',
-    (url) => axios.post(url).then((res) => res.data as RootFootball),
-    {
-      focusThrottleInterval: countdown === 0 ? 600000 : countdown,
-      revalidateOnFocus: false,
-      refreshInterval: countdown === 0 ? 600000 : countdown,
-    },
+function formatMatchDate(date: string, locale: Locale) {
+  const d = new Date(date)
+  const options = { timeZone: 'America/Argentina/Cordoba' } as const
+
+  return {
+    time: d.toLocaleTimeString(DATE_LOCALE[locale], {
+      ...options,
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }),
+    day: d
+      .toLocaleDateString(DATE_LOCALE[locale], { ...options, day: 'numeric', month: 'short' })
+      .replace('.', ''),
+  }
+}
+
+function LiveBadge({ label }: { label: string }) {
+  return (
+    <div className="flex items-center justify-center gap-3">
+      <div className="circle" />
+      <p className="font-bold">{label}</p>
+    </div>
   )
+}
 
-  useEffect(() => {
-    if (data) {
-      setCountdown(updateCountdown(data.next_match.fixture.date)!)
-      setDate(convertDateTime(data.next_match.fixture.date))
-    }
-  }, [data])
-
-  const handleMouseEnter = () => {
-    setHoverCard(true)
-  }
-
-  const handleMouseLeave = () => {
-    setHoverCard(false)
-  }
+function LastMatch({
+  match,
+  title,
+  liveLabel,
+}: {
+  match: Match
+  title: string
+  liveLabel: string
+}) {
+  const hasPenalties = match.status === 'PEN' && match.penalty.home !== null
 
   return (
-    <div
-      className={`relative col-span-2 row-start-6 h-full w-full overflow-hidden rounded-2xl text-white shadow-2xl shadow-[#040d2d]/30 transition-transform duration-200 xl:row-start-5 ${
-        hoverCard && 'scale-[103%]'
-      }`}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      {data ? (
-        <>
-          <Image
-            alt="Escudo de Talleres, equipo de Estanislao"
-            className="absolute -z-20 h-full w-full object-cover brightness-[.32]"
-            src={bg}
-          />
-          <Image
-            alt="Talleres, equipo de Estanislao"
-            className={`absolute -right-28 bottom-0 -z-10 h-[60%] w-[60%] object-cover brightness-[.77] transition-transform duration-200 ${
-              hoverCard && 'z-50 scale-110'
-            }`}
-            src={players}
-          />
-          <div className="relative flex h-full flex-col items-center gap-4 p-5">
-            <p className="font-bold md:text-lg xl:text-3xl">{translated_text.next_match}</p>
-            <div className="flex gap-4 border-b border-[#b0b0b0] pb-1">
-              <Image
-                alt={data.next_match.league.name}
-                height={20}
-                src={data.next_match.league.logo}
-                width={30}
-              />
-              <p className="text-xs md:text-sm xl:text-base">
-                {data.next_match.league.name}
-                {/* - {data.next_match.league.round} */}
-              </p>
-            </div>
-            <div className="flex h-fit gap-4 text-xs md:text-sm xl:gap-14 xl:text-base">
-              <Image
-                alt={data.next_match.teams.home.name}
-                className="h-fit w-full max-w-[40px] md:max-w-[80px]"
-                height={150}
-                src={data.next_match.teams.home.logo}
-                width={80}
-              />
-              {data.next_match.status.short === 'LIVE' ? (
-                <div className="flex items-center justify-center gap-1">
-                  <div className="circle" />
-                  <p className="mb-5">EN VIVO</p>
-                </div>
-              ) : (
-                <div className="flex flex-col text-center font-bold">
-                  <p className="text-lg xl:text-3xl">{date.time}</p>
-                  <span className="text-[10px] text-[#b0b0b0]">(GMT-3)</span>
-                  <p className="text-[#b0b0b0] xl:text-lg">
-                    {locale === 'en' ? date.day.en : date.day.es}
-                  </p>
-                </div>
-              )}
-              <Image
-                alt={data.next_match.teams.away.name}
-                className="h-fit w-full max-w-[40px] md:max-w-[80px]"
-                height={150}
-                src={data.next_match.teams.away.logo}
-                width={80}
-              />
-            </div>
-            <div className="absolute bottom-0 left-0 hidden flex-col items-center gap-2 p-5 xl:flex">
-              <div className="flex flex-col items-center gap-1">
-                <p className="text-sm font-semibold">{translated_text.last_match}</p>
-                <div className="flex gap-1">
-                  <Image
-                    alt={data.last_match.league.name}
-                    height={10}
-                    src={data.last_match.league.logo}
-                    width={20}
-                  />
-                  <p className="text-sm text-[#b0b0b0]">{data.last_match.league.name}</p>
-                </div>
-              </div>
-              <div className="flex h-fit gap-8">
-                <Image
-                  alt={data.last_match.teams.home.name}
-                  className="h-fit"
-                  height={150}
-                  src={data.last_match.teams.home.logo}
-                  width={30}
-                />
-                {data.last_match.status.long !== 'Match Finished' ? (
-                  <div className="flex flex-col items-center justify-center gap-1">
-                    <p className="text-lg">
-                      {data.last_match.goals.home}-{data.last_match.goals.away}
-                    </p>
-                    <div className="flex items-center justify-center gap-1">
-                      <div className="circle" />
-                      <p className="mb-5">EN VIVO</p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="text-center">
-                    <p className="text-lg">
-                      {data.last_match.score.fulltime.home}-{data.last_match.score.fulltime.away}
-                    </p>
-                    {data.last_match.status.short === 'PEN' ? (
-                      <p className="text-[12px] text-[#b0b0b0]">
-                        ({data.last_match.score.penalty.away}-{data.last_match.score.penalty.home})
-                      </p>
-                    ) : null}
-                  </div>
-                )}
-                <Image
-                  alt={data.last_match.teams.away.name}
-                  className="h-fit"
-                  height={150}
-                  src={data.last_match.teams.away.logo}
-                  width={30}
-                />
-              </div>
-            </div>
-          </div>
-        </>
-      ) : (
+    <div className="absolute bottom-0 left-0 hidden flex-col items-center gap-2 p-5 xl:flex">
+      <div className="flex flex-col items-center gap-1">
+        <p className="text-sm font-semibold">{title}</p>
+        <div className="flex items-center gap-1">
+          <Image alt="" height={20} src={match.league.logo} width={20} />
+          <p className="text-sm text-[#b0b0b0]">{match.league.name}</p>
+        </div>
+      </div>
+      <div className="flex h-fit items-center gap-8">
         <Image
-          alt="En producción"
-          className="absolute -z-20 h-full w-full object-cover"
+          alt={match.home.name}
+          className="h-auto"
+          height={30}
+          src={match.home.logo}
+          width={30}
+        />
+        <div className="flex flex-col items-center justify-center gap-1 text-center">
+          <p className="text-lg">
+            {match.goals.home ?? 0}-{match.goals.away ?? 0}
+          </p>
+          {isLive(match) ? <LiveBadge label={liveLabel} /> : null}
+          {hasPenalties ? (
+            <p className="text-[12px] text-[#b0b0b0]">
+              ({match.penalty.home}-{match.penalty.away})
+            </p>
+          ) : null}
+        </div>
+        <Image
+          alt={match.away.name}
+          className="h-auto"
+          height={30}
+          src={match.away.logo}
+          width={30}
+        />
+      </div>
+    </div>
+  )
+}
+
+async function FootballCard({ locale }: { locale: Locale }) {
+  const [{ last, next }, t] = await Promise.all([getMatches(), getTranslations('football')])
+
+  // Sin datos (sin claves o la API no devuelve partidos) se muestra el modo "en producción"
+  if (!next) {
+    return (
+      <div className="relative col-span-2 min-h-48 w-full overflow-hidden rounded-2xl text-white shadow-2xl shadow-[#040d2d]/30 xl:col-start-1 xl:row-start-5">
+        <Image
+          fill
+          unoptimized
+          alt=""
+          className="object-cover"
+          sizes="(min-width: 1280px) 50vw, 100vw"
           src={mario}
         />
-      )}
+        <p className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold backdrop-blur-sm md:text-sm">
+          {t('in_production')}
+        </p>
+      </div>
+    )
+  }
+
+  const date = formatMatchDate(next.date, locale)
+
+  return (
+    <div className="group relative isolate col-span-2 h-full min-h-56 w-full overflow-hidden rounded-2xl text-white shadow-2xl shadow-[#040d2d]/30 transition-transform duration-200 hover:scale-[103%] xl:col-start-1 xl:row-start-5">
+      <Image
+        fill
+        alt={t('bg_alt')}
+        className="-z-20 object-cover brightness-[.32]"
+        sizes="(min-width: 1280px) 50vw, 100vw"
+        src={bg}
+      />
+      <Image
+        alt={t('players_alt')}
+        className="absolute -right-28 bottom-0 -z-10 h-3/5 w-3/5 object-cover brightness-[.77] transition-transform duration-200 group-hover:z-50 group-hover:scale-110"
+        sizes="30vw"
+        src={players}
+      />
+      <div className="relative flex h-full flex-col items-center gap-4 p-5">
+        <p className="text-center font-bold md:text-lg xl:text-3xl">{t('next_match')}</p>
+        <div className="flex items-center gap-2 border-b border-[#b0b0b0] pb-1">
+          <Image alt="" height={20} src={next.league.logo} width={20} />
+          <p className="text-xs md:text-sm xl:text-base">{next.league.name}</p>
+        </div>
+        <div className="flex h-fit items-center gap-4 text-xs md:text-sm xl:gap-14 xl:text-base">
+          <Image
+            alt={next.home.name}
+            className="h-auto w-full max-w-[48px] md:max-w-[80px]"
+            height={80}
+            src={next.home.logo}
+            width={80}
+          />
+          {isLive(next) ? (
+            <LiveBadge label={t('live')} />
+          ) : (
+            <div className="flex flex-col text-center font-bold">
+              <p className="text-lg xl:text-3xl">{date.time}</p>
+              <span className="text-[10px] text-[#b0b0b0]">(GMT-3)</span>
+              <p className="text-[#b0b0b0] xl:text-lg">{date.day}</p>
+            </div>
+          )}
+          <Image
+            alt={next.away.name}
+            className="h-auto w-full max-w-[48px] md:max-w-[80px]"
+            height={80}
+            src={next.away.logo}
+            width={80}
+          />
+        </div>
+        {last ? <LastMatch liveLabel={t('live')} match={last} title={t('last_match')} /> : null}
+      </div>
     </div>
   )
 }

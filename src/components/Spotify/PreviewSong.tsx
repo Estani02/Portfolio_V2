@@ -1,37 +1,66 @@
-/* eslint-disable jsx-a11y/media-has-caption */
-import React, { useRef, useState } from 'react'
-import { BsPauseFill } from 'react-icons/bs'
-import { BsPlayFill } from 'react-icons/bs'
+'use client'
+
+import { useRef, useState } from 'react'
+import { BsPauseFill, BsPlayFill } from 'react-icons/bs'
 
 import { SongWaves } from './SongWaves/SongWaves'
 
-export function PreviewSong({ song }: { song: string | undefined }) {
-  const audioRef = useRef<HTMLAudioElement | null>(null)
+export function PreviewSong({
+  song,
+  labels,
+}: {
+  song: string | null
+  labels: { play: string; pause: string }
+}) {
+  const audioRef = useRef<HTMLAudioElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
-  const togglePlay = () => {
-    if (audioRef.current) {
-      void (isPlaying ? audioRef.current.pause() : audioRef.current.play())
-      setIsPlaying(!isPlaying)
+  const togglePlay = async () => {
+    const audio = audioRef.current
+
+    if (!audio) return
+
+    if (isPlaying) {
+      audio.pause()
+      setIsPlaying(false)
+
+      return
+    }
+
+    try {
+      await audio.play()
+      setIsPlaying(true)
+    } catch {
+      // El navegador bloqueó la reproducción o el archivo no está disponible
+      setIsPlaying(false)
     }
   }
 
   return (
-    <div className="flex w-fit flex-row items-center md:py-4">
-      <audio ref={audioRef} src={song} onEnded={() => setIsPlaying(false)} />
+    <div className="flex w-fit flex-row items-center pt-1 md:py-4">
+      {song ? (
+        <audio
+          ref={audioRef}
+          preload="none"
+          src={song}
+          onEnded={() => setIsPlaying(false)}
+          onPause={() => setIsPlaying(false)}
+        />
+      ) : null}
       <button
-        className="flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-[#1ed760] active:scale-90 md:h-[40px] md:w-[40px]"
+        aria-label={isPlaying ? labels.pause : labels.play}
+        className="flex size-[30px] items-center justify-center rounded-full bg-[#1ed760] transition active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 md:size-10"
         disabled={!song}
         type="button"
-        onClick={togglePlay}
+        onClick={() => void togglePlay()}
       >
         {isPlaying ? (
-          <BsPauseFill className="h-4 w-4 text-black md:h-[24px] md:w-[24px]" />
+          <BsPauseFill aria-hidden className="size-4 text-black md:size-6" />
         ) : (
-          <BsPlayFill className="h-4 w-4 text-black md:h-[24px] md:w-[24px]" />
+          <BsPlayFill aria-hidden className="size-4 text-black md:size-6" />
         )}
       </button>
-      <SongWaves pause={isPlaying} />
+      <SongWaves playing={isPlaying} />
     </div>
   )
 }

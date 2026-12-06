@@ -1,8 +1,8 @@
 import './SongWaves.css'
 
-export function SongWaves({ pause }: { pause: boolean }) {
+export function SongWaves({ playing }: { playing: boolean }) {
   return (
-    <ul className={`wave-menu ${pause ? '' : 'paused'}`}>
+    <ul aria-hidden className={`wave-menu ${playing ? '' : 'paused'}`}>
       <li />
       <li />
       <li />

@@ -1,38 +1,76 @@
 {
+  "metadata": {
+    "title": "Estanislao Olmedo | Full Stack Developer",
+    "description": "Portfolio of Estanislao Olmedo, a Full Stack developer from Córdoba, Argentina. Projects, experience and the technologies I work with."
+  },
   "header": {
-    "name": "Estanisloa Olmedo",
-    "positon": "Full Stack Developer"
+    "position": "Full Stack Developer",
+    "scroll": "Go to the about me section"
   },
   "about": {
-    "experienced": "Experienced in creating customized software solutions according to needs",    
-    "enthusiastic": "I am enthusiastic about learning and exploring new technologies.",
-    "capable": "Trained in application design and development",
-    "group_projects":"Ability to work on group projects, completing them in a timely manner",  
-    "search":"Looking for challenging opportunities to continue growing in my career as a programmer"  
+    "experienced": "Experienced in creating customized software solutions according to needs",
+    "enthusiastic": "I am enthusiastic about learning and exploring new technologies",
+    "capable": "Skilled in application design and development",
+    "group_projects": "Ability to work on group projects, completing them on time and in good shape",
+    "search": "Looking for challenging opportunities to continue growing in my career as a programmer"
   },
   "projects": {
     "title": "Projects",
     "p_1": "I invite you to take a look at the work I have done.",
-    "p_2": "You will find projects of various complexities."
+    "p_2": "You will find projects of various complexities.",
+    "card_alt": "Programmer workspace",
+    "back": "Back to home",
+    "empty": "Projects could not be loaded right now. Please try again in a while.",
+    "github": "See the code of {name} on GitHub",
+    "demo": "Open {name}",
+    "image_alt": "Screenshot of the {name} project"
   },
   "spotify": {
-    "recently": "Recently Listened"
+    "recently": "Recently Played",
+    "unavailable": "Not available",
+    "play": "Play preview",
+    "pause": "Pause preview",
+    "cover_alt": "Cover of {name}"
   },
-  "certifcate": {
-    "title": "Full Stack Programmer"
+  "theme": {
+    "toggle": "Switch between light and dark theme"
+  },
+  "languages": {
+    "label": "Language"
   },
   "exp": {
     "title": "YEARS OF EXPERIENCE"
   },
   "football": {
-    "next_match": "Project in production",
-    "last_match": "Last match"
+    "next_match": "Talleres next match",
+    "last_match": "Last match",
+    "live": "LIVE",
+    "in_production": "Project in production",
+    "bg_alt": "Talleres crest, Estanislao's team",
+    "players_alt": "Talleres players"
+  },
+  "weather": {
+    "icon_alt": "Current weather icon"
+  },
+  "position": {
+    "title": "CURRENT POSITION",
+    "subtitle": "Software Developer"
+  },
+  "certificate": {
+    "label": "Soy Henry Full Stack Developer certificate",
+    "image_alt": "Programmer certificate"
+  },
+  "social": {
+    "linkedin": "LinkedIn profile",
+    "github": "GitHub profile",
+    "email": "Send an email",
+    "meet": "Schedule a meeting"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "back": "Back to home"
   },
   "terminal": {
     "attitude": "attitude"
-  },
-  "position": {
-    "title": "ACTUAL POSITION",
-    "subtitle": "Software developer"
   }
 }

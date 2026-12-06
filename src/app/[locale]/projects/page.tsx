@@ -1,173 +1,131 @@
-/* eslint-disable react/no-array-index-key */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-return */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-'use client'
+import type { Metadata } from 'next'
+import type { Locale } from '@/i18n/routing'
+import type { Project } from '@/lib/projects'
 
-import axios from 'axios'
-import React, { useState } from 'react'
-import useSWR from 'swr'
-import { MdOpenInNew } from 'react-icons/md'
-import { BsArrowLeft } from 'react-icons/bs'
 import { AiFillGithub } from 'react-icons/ai'
-import Link from 'next/link'
-import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { useLocale } from 'next-intl'
+import { BsArrowLeft } from 'react-icons/bs'
+import { MdOpenInNew } from 'react-icons/md'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import LoaderProjects from '@/assets/LoaderProjects/LoaderProjects'
-import Loader from '@/assets/Loader/Loader'
+import { ProjectImage } from '@/components/Projects/ProjectImage'
+import { Link } from '@/i18n/navigation'
+import { getProjects } from '@/lib/projects'
 
-export interface ProjectsApi {
-  id: string
-  es: string
-  en: string
-  pt: string
-  img: string
-  url: string
-  name: string
-  github: string
-  technologies: string[]
+// Los proyectos se vuelven a leer de Firestore como mucho una vez por hora
+export const revalidate = 3600
+
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = (await params) as { locale: Locale }
+  const t = await getTranslations({ locale, namespace: 'projects' })
+
+  return {
+    title: `${t('title')} | Estanislao Olmedo`,
+    alternates: {
+      canonical: locale === 'es' ? '/projects' : `/${locale}/projects`,
+      languages: { es: '/projects', en: '/en/projects', pt: '/pt/projects' },
+    },
+  }
 }
 
-function Page() {
-  const { data, isLoading } = useSWR('/api/projects', (url) =>
-    axios.get(url).then((res) => res.data),
+function ProjectDetails({ project, locale }: { project: Project; locale: Locale }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm">{project.description[locale] || project.description.es}</p>
+      <ul className="flex flex-wrap justify-center gap-2 text-xs">
+        {project.technologies.map((tech) => (
+          <li key={tech} className="rounded-3xl bg-[#818181] px-3 py-1">
+            {tech}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
+}
 
-  const local = useLocale()
+export default async function ProjectsPage({ params }: Props) {
+  const { locale } = (await params) as { locale: Locale }
 
-  const [hoveredCards, setHoveredCards] = useState(data?.map(() => false) || [])
-  const [isLoaded, setIsLoaded] = useState(false)
+  setRequestLocale(locale)
 
-  const handleMouseEnter = (index: number) => {
-    const updatedHoveredCards = [...hoveredCards]
-
-    updatedHoveredCards[index] = true
-    setHoveredCards(updatedHoveredCards)
-  }
-
-  const handleMouseLeave = (index: number) => {
-    const updatedHoveredCards = [...hoveredCards]
-
-    updatedHoveredCards[index] = false
-    setHoveredCards(updatedHoveredCards)
-  }
+  const [projects, t] = await Promise.all([getProjects(), getTranslations('projects')])
 
   return (
-    <motion.div
-      animate={{ opacity: 1 }}
-      className="m-[50px] flex flex-col items-center justify-center gap-[80px] text-white"
-      exit={{ opacity: 0.5, y: 100, dur: 1 }}
-      initial={{ opacity: 0 }}
-      transition={{ duration: 1 }}
-    >
-      <header className="relative flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-tl from-[#cc2b5e]/30 to-[#753a88]/30 p-10 shadow-2xl shadow-[#cc2b5e]/30">
-        <Link className="absolute left-1" href="/">
-          <BsArrowLeft className="inline-block h-[2rem] w-[4rem] text-[#ffffff77] md:h-[4rem] md:w-[6.4rem]" />
+    <main className="mx-4 my-5 flex flex-col items-center justify-center gap-12 text-white motion-safe:animate-fade-in md:m-[50px] md:gap-20">
+      <header className="relative flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-tl from-[#cc2b5e]/30 to-[#753a88]/30 p-6 shadow-2xl shadow-[#cc2b5e]/30 md:p-10">
+        <Link aria-label={t('back')} className="absolute left-2 md:left-4" href="/">
+          <BsArrowLeft
+            aria-hidden
+            className="inline-block h-8 w-12 text-white/50 transition-colors hover:text-white md:h-16 md:w-24"
+          />
         </Link>
-        <h3 className="text-2xl font-bold uppercase md:text-4xl">
-          {local === 'es' ? 'Proyectos' : local === 'en' ? 'Projects' : 'Projetos'}
-        </h3>
+        <h1 className="text-2xl font-bold uppercase md:text-4xl">{t('title')}</h1>
       </header>
-      <div className="grid h-[70vh] w-full grid-cols-1 justify-items-center gap-10 md:h-auto md:grid-cols-2 xl:grid-cols-3">
-        {isLoading ? (
-          <>
-            <div className="relative flex aspect-square items-center justify-center xl:col-span-1">
-              <LoaderProjects />
-            </div>
-            <div className="relative flex aspect-square items-center justify-center xl:col-span-1">
-              <LoaderProjects />
-            </div>
-            <div className="relative flex aspect-square items-center justify-center xl:col-span-1">
-              <LoaderProjects />
-            </div>
-            <div className="relative flex aspect-square items-center justify-center xl:col-span-1 xl:mt-[300px]">
-              <LoaderProjects />
-            </div>
-            <div className="relative flex aspect-square items-center justify-center xl:col-span-1 xl:mt-[300px]">
-              <LoaderProjects />
-            </div>
-            <div className="relative flex aspect-square items-center justify-center xl:col-span-1 xl:mt-[300px]">
-              <LoaderProjects />
-            </div>
-          </>
-        ) : (
-          data?.map((e: ProjectsApi, index: number) => (
-            <motion.div
-              key={e.id}
-              animate={{ opacity: 1, y: 0 }}
-              className="relative flex w-full max-w-[400px] flex-col rounded-2xl"
-              exit={{ opacity: 0 }}
-              initial={{ opacity: 0, y: 100 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              onMouseEnter={() => handleMouseEnter(index)}
-              onMouseLeave={() => handleMouseLeave(index)}
+
+      {projects && projects.length > 0 ? (
+        <div className="grid w-full grid-cols-1 justify-items-center gap-10 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project, index) => (
+            <article
+              key={project.id}
+              className="group relative flex w-full max-w-[400px] flex-col rounded-2xl motion-safe:animate-fade-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
-              {isLoaded ? null : (
-                <div className="absolute flex h-[250px] w-full items-center justify-center rounded-2xl bg-black/60">
-                  <Loader />
-                </div>
-              )}
-              <div className="relative z-10 h-[250px] w-full overflow-hidden">
-                <div
-                  className={`${isLoaded ? '' : 'relative hidden'
-                    }absolute -bottom-full h-full w-full rounded-2xl bg-black/70 p-5 transition-all duration-300 ${hoveredCards[index] ? 'bottom-[0%]' : ''
-                    }`}
-                >
-                  <div className="flex flex-col gap-2">
-                    <p className="text-xs">
-                      {local === 'es' ? e.es : local === 'en' ? e.en : e.pt}
-                    </p>
-                    <div className="grid grid-cols-3 justify-items-center gap-5 text-sm">
-                      {e.technologies.map((t) => (
-                        <p
-                          key={index}
-                          className="rounded-3xl bg-[#818181] p-1 text-xs xl:px-4 xl:py-2"
-                        >
-                          {t}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <Image
-                  alt={e.name}
-                  className="h-full w-full rounded-2xl object-cover"
-                  height={400}
-                  src={e.img}
-                  width={400}
-                  onLoad={() => setIsLoaded(true)}
+              <div className="relative h-[250px] w-full overflow-hidden rounded-2xl">
+                {/* Fondo que late mientras carga la imagen */}
+                <div className="absolute inset-0 bg-black/60 motion-safe:animate-pulse" />
+                <ProjectImage
+                  alt={t('image_alt', { name: project.name })}
+                  name={project.name}
+                  priority={index < 3}
+                  src={project.img}
                 />
+                {/* Con mouse: la descripción aparece desde abajo al pasar por encima */}
+                <div className="absolute inset-0 hidden translate-y-full overflow-y-auto rounded-2xl bg-black/75 p-5 transition-transform duration-300 group-focus-within:translate-y-0 group-hover:translate-y-0 can-hover:block">
+                  <ProjectDetails locale={locale} project={project} />
+                </div>
               </div>
-              <div className="mt-4 flex w-full justify-between text-center font-bold capitalize">
-                <Link
-                  className="text-[#ffffff77] transition-transform duration-300 hover:scale-125"
-                  href={e.github}
-                >
-                  <AiFillGithub className="inline-block h-[2rem] w-[2rem] text-[#ffffff77]" />
-                </Link>
-                <h5>{e.name}</h5>
-                {e.url ? (
-                  <Link
-                    className="text-[#ffffff77] transition-transform duration-300 hover:scale-125"
-                    href={e.url}
+
+              <div className="mt-4 flex w-full items-center justify-between gap-2 text-center font-bold capitalize">
+                {project.github ? (
+                  <a
+                    aria-label={t('github', { name: project.name })}
+                    className="text-white/50 transition duration-300 hover:scale-125 hover:text-white"
+                    href={project.github}
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    <MdOpenInNew className="inline-block h-[2rem] w-[2rem] text-[#ffffff77]" />
-                  </Link>
+                    <AiFillGithub aria-hidden className="size-8" />
+                  </a>
                 ) : (
-                  <div />
+                  <span className="size-8" />
+                )}
+                <h2 className="text-lg">{project.name}</h2>
+                {project.url ? (
+                  <a
+                    aria-label={t('demo', { name: project.name })}
+                    className="text-white/50 transition duration-300 hover:scale-125 hover:text-white"
+                    href={project.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <MdOpenInNew aria-hidden className="size-8" />
+                  </a>
+                ) : (
+                  <span className="size-8" />
                 )}
               </div>
-            </motion.div>
-          ))
-        )}
-      </div>
-    </motion.div>
+
+              {/* En pantallas táctiles no hay hover: la descripción se muestra debajo */}
+              <div className="mt-3 rounded-2xl bg-black/40 p-4 can-hover:hidden">
+                <ProjectDetails locale={locale} project={project} />
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="max-w-md text-center text-white/70">{t('empty')}</p>
+      )}
+    </main>
   )
 }
-
-export default Page

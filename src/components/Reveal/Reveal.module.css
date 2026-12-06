@@ -1,5 +1,6 @@
 .reveal {
   position: relative;
+  display: block;
   width: fit-content;
 }
 
@@ -13,7 +14,7 @@
 }
 
 .text {
-  /* color: #ffff; */
+  display: block;
   opacity: 0;
 }
 
@@ -55,4 +56,16 @@
 .reveal.loaded .text {
   opacity: 1;
   animation: reveal-text 1.5s ease-in-out;
+}
+
+/* Quien prefiere menos movimiento ve el texto directamente */
+@media (prefers-reduced-motion: reduce) {
+  .text {
+    opacity: 1;
+  }
+
+  .reveal.loaded .cover,
+  .reveal.loaded .text {
+    animation: none;
+  }
 }

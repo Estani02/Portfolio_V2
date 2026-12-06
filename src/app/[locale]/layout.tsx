@@ -1,59 +1,95 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import '../globals.css'
-import type { Metadata } from 'next'
 
-import { useLocale } from 'next-intl'
+import type { Metadata, Viewport } from 'next'
+
 import { notFound } from 'next/navigation'
 import { Roboto } from 'next/font/google'
+import { GoogleAnalytics } from '@next/third-parties/google'
+import { hasLocale, NextIntlClientProvider } from 'next-intl'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import Background from '@/components/background/Background'
+import { routing } from '@/i18n/routing'
 
 import Providers from '../providers'
 
-const font = Roboto({ weight: '400', subsets: ['latin'] })
+const font = Roboto({ weight: ['400', '700'], subsets: ['latin'], display: 'swap' })
 
-export const metadata: Metadata = {
-  title: 'Estani Olmedo',
-  description:
-    'Estanislao Olmedo, diseñador y desarrollador web creativo con experiencia en la creación de sitios web a medida y soluciones digitales excepcionales. Explora mi portfolio para ver ejemplos de diseños innovadores y funcionalidad de alto rendimiento. Colabora conmigo en tu próximo proyecto web. ¡Contáctame hoy y lleva tus ideas al siguiente nivel en línea!',
-  authors: [{ name: 'Estanislao Olmedo', url: 'https://estaniolmedo.vercel.app/' }],
-  robots: 'index, follow',
-  openGraph: {
-    title: 'Estanislao Olmedo',
-    description:
-      'Diseñador y desarrollador web creativo con experiencia en la creación de sitios web a medida y soluciones digitales excepcionales.',
-    images: [
-      {
-        url: 'https://user-images.githubusercontent.com/74038190/212259468-9e0679b0-d909-41f0-9ed2-80ca3d51ce90.png',
-      },
-    ],
-    url: 'https://estaniolmedo.vercel.app/',
-    type: 'website',
-  },
+const SITE_URL = 'https://estaniolmedo.vercel.app'
+const OG_IMAGE =
+  'https://user-images.githubusercontent.com/74038190/212259468-9e0679b0-d909-41f0-9ed2-80ca3d51ce90.png'
+
+type Props = {
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
 }
 
-export default function RootLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode
-  params: any
-}) {
-  const locale = useLocale()
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }))
+}
 
-  if (params.locale !== locale) {
-    notFound()
+export async function generateMetadata({ params }: Omit<Props, 'children'>): Promise<Metadata> {
+  const { locale } = await params
+
+  if (!hasLocale(routing.locales, locale)) return {}
+
+  const t = await getTranslations({ locale, namespace: 'metadata' })
+  const path = locale === routing.defaultLocale ? '/' : `/${locale}`
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: t('title'),
+    description: t('description'),
+    authors: [{ name: 'Estanislao Olmedo', url: SITE_URL }],
+    robots: { index: true, follow: true },
+    alternates: {
+      canonical: path,
+      languages: { es: '/', en: '/en', pt: '/pt', 'x-default': '/' },
+    },
+    openGraph: {
+      title: t('title'),
+      description: t('description'),
+      url: path,
+      siteName: 'Estanislao Olmedo',
+      locale,
+      type: 'website',
+      images: [{ url: OG_IMAGE }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('title'),
+      description: t('description'),
+      images: [OG_IMAGE],
+    },
   }
+}
+
+export const viewport: Viewport = {
+  themeColor: '#000000',
+  colorScheme: 'dark light',
+}
+
+export default async function RootLayout({ children, params }: Props) {
+  const { locale } = await params
+
+  if (!hasLocale(routing.locales, locale)) notFound()
+
+  setRequestLocale(locale)
+
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
   return (
-    <html lang={locale}>
-      <body suppressHydrationWarning className={`${font.className} text-white dark:bg-black`}>
-        <Providers>
-          <Background />
-          {children}
-        </Providers>
+    // suppressHydrationWarning: next-themes agrega la clase del tema al <html> antes de hidratar
+    <html suppressHydrationWarning lang={locale}>
+      <body className={`${font.className} bg-[#4e54c8] text-white antialiased dark:bg-black`}>
+        <NextIntlClientProvider>
+          <Providers>
+            <Background />
+            {children}
+          </Providers>
+        </NextIntlClientProvider>
       </body>
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   )
 }

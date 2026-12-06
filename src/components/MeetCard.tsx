@@ -1,22 +1,25 @@
-/* eslint-disable react/jsx-sort-props */
-import React from 'react'
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { MdOpenInNew } from 'react-icons/md'
 
 import MeetIcon from '@/assets/svgs/MeetIcon'
 
 function MeetCard() {
+  const t = useTranslations('social')
+
   return (
-    <Link
-      aria-label="Meet"
+    <a
+      aria-label={t('meet')}
+      className="relative flex flex-col items-center justify-center gap-3 rounded-2xl bg-gradient-to-br from-[#00AC47]/80 to-[#00832D]/40 p-4 shadow-2xl shadow-[#00AC47]/30 transition duration-300 ease-in-out hover:scale-[103%] hover:shadow-[#00AC47]/50 max-xl:aspect-square md:p-5"
+      href="https://calendly.com/estaniolmedo/45min"
       rel="noopener noreferrer"
       target="_blank"
-      href="https://calendly.com/estaniolmedo/45min?month=2023-10"
-      className="relative flex flex-col items-center justify-center gap-3 rounded-2xl bg-gradient-to-br from-[#00AC47]/80 to-[#00832D]/40 p-2 shadow-2xl shadow-[#00AC47]/30 transition duration-300 ease-in-out hover:scale-[103%] hover:shadow-[#00AC47]/50 md:p-5"
     >
-      <MdOpenInNew className="absolute right-2 top-2 h-4 w-4 text-[#ffffff77] md:right-5 md:top-5 md:h-6 md:w-6" />
-      <MeetIcon className="h-[293px] w-full max-w-[293px]" />
-    </Link>
+      <MdOpenInNew
+        aria-hidden
+        className="absolute right-2 top-2 size-4 text-white/50 md:right-5 md:top-5 md:size-6"
+      />
+      <MeetIcon className="size-full max-w-[293px] xl:h-[293px]" />
+    </a>
   )
 }
 

@@ -21,11 +21,17 @@ const config: Config = {
           from: { opacity: '0', translate: '0 24px' },
           to: { opacity: '1', translate: '0 0' },
         },
+        // Cinta infinita: el contenido va duplicado, así que correrlo la mitad lo deja igual que al principio
+        'marquee-x': {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 1s ease-out both',
         'fade-up': 'fade-up 0.5s ease-out both',
         rise: 'rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'marquee-x': 'marquee-x var(--marquee-duration, 40s) linear infinite',
       },
     },
   },

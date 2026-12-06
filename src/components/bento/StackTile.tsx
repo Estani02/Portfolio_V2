@@ -1,10 +1,8 @@
-'use client'
-
+import type { CSSProperties } from 'react'
 import type { IconType } from 'react-icons'
 
-import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { AnimatePresence, motion, stagger, useInView, useReducedMotion } from 'motion/react'
+import { LuLayers } from 'react-icons/lu'
 import {
   SiDocker,
   SiExpo,
@@ -34,13 +32,10 @@ import {
   SiTypescript,
   SiVite,
 } from 'react-icons/si'
-import { LuLayers } from 'react-icons/lu'
 import { TbBrandReactNative } from 'react-icons/tb'
 import { VscVscode } from 'react-icons/vsc'
 
-import { enter } from '@/components/motion/tile'
-
-import { TileLabel } from './Tile'
+import { Tile, TileLabel } from './Tile'
 
 interface Skill {
   name: string
@@ -49,8 +44,7 @@ interface Skill {
   color: string
 }
 
-// El stack real con el que trabajo, agrupado como en mi README de GitHub.
-// Como mucho 8 por categoría: en escritorio entran en dos filas de 4 sin estirar la tarjeta.
+// El stack real con el que trabajo, agrupado como en mi README de GitHub
 const CATEGORIES = {
   languages: [
     { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6' },
@@ -95,10 +89,54 @@ type Category = keyof typeof CATEGORIES
 
 const ORDER = Object.keys(CATEGORIES) as Category[]
 
-// Cada cuánto pasa sola a la siguiente categoría (se frena con el mouse encima o con el foco adentro)
-const ROTATE_MS = 4500
+// Cada cinta va a su velocidad y alterna el sentido, para que la pared no se mueva en bloque
+const SPEED: Record<Category, string> = {
+  languages: '44s',
+  frontend: '52s',
+  backend: '48s',
+  tools: '40s',
+}
 
-/** El stack por categoría; pasa sola a la siguiente mientras está en pantalla */
+function Chip({ name, Icon, color }: Skill) {
+  return (
+    <div className="flex w-16 shrink-0 flex-col items-center gap-1.5 sm:w-[4.5rem]">
+      <span
+        className="grid size-14 place-items-center rounded-2xl bg-black/30 ring-1 ring-white/10 transition duration-300 can-hover:group-hover/chip:-translate-y-1 can-hover:group-hover/chip:shadow-[0_0_28px_-6px_var(--brand)] can-hover:group-hover/chip:ring-[color:var(--brand)] sm:size-16"
+        style={{ '--brand': color } as CSSProperties}
+      >
+        <Icon className="size-7 sm:size-8" style={{ color }} />
+      </span>
+      <span className="w-full truncate text-center text-[11px] text-white/75">{name}</span>
+    </div>
+  )
+}
+
+/** Una tanda de la cinta: el nombre de la categoría y sus tecnologías, repetidos para que llene el ancho */
+function Run({ label, skills }: { label: string; skills: Skill[] }) {
+  return (
+    <div className="flex shrink-0 items-start gap-3 pr-3">
+      {[0, 1].map((copy) => (
+        <div key={copy} className="flex shrink-0 items-start gap-3">
+          <span className="flex h-14 shrink-0 items-center sm:h-16">
+            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">
+              {label}
+            </span>
+          </span>
+          {skills.map((skill) => (
+            <div key={skill.name} className="group/chip">
+              <Chip {...skill} />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * El stack como una pared de cintas inclinadas, una por categoría. Cada cinta se frena con el mouse
+ * encima. Es solo decorativa: los lectores de pantalla leen la lista oculta de abajo.
+ */
 export default function StackTile({
   className = '',
   delay = 0,
@@ -108,113 +146,51 @@ export default function StackTile({
 }) {
   const t = useTranslations('skills')
   const tb = useTranslations('bento')
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { amount: 0.5 })
-  const reduceMotion = useReducedMotion()
-  const [active, setActive] = useState<Category>('languages')
-  const [paused, setPaused] = useState(false)
-
-  useEffect(() => {
-    if (!inView || paused || reduceMotion) return
-
-    const id = window.setInterval(() => {
-      setActive((current) => ORDER[(ORDER.indexOf(current) + 1) % ORDER.length])
-    }, ROTATE_MS)
-
-    return () => window.clearInterval(id)
-  }, [inView, paused, reduceMotion])
 
   return (
-    <motion.div
-      ref={ref}
-      aria-label={t('label')}
-      className={`tile card flex flex-col gap-4 p-4 sm:p-5 ${className}`}
-      role="region"
-      onBlur={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      {...enter(delay)}
-    >
+    <Tile aria-label={t('label')} className={`p-4 sm:p-5 ${className}`} delay={delay} role="region">
       <div
         aria-hidden
         className="pointer-events-none absolute -left-16 -top-16 -z-10 size-56 rounded-full bg-[#cc2b5e]/25 blur-3xl"
       />
-      <TileLabel icon={LuLayers}>{tb('stack')}</TileLabel>
-      <div
-        aria-label={t('label')}
-        className="grid grid-cols-4 gap-1 rounded-full bg-black/25 p-1 text-xs font-bold lg:grid-cols-2 lg:rounded-2xl"
-        role="tablist"
-      >
-        {ORDER.map((category) => (
-          <button
-            key={category}
-            aria-controls="skills-panel"
-            aria-selected={category === active}
-            className={`relative truncate rounded-full px-2 py-1.5 transition-colors ${
-              category === active ? 'text-white' : 'text-white/60 hover:text-white'
-            }`}
-            id={`skills-tab-${category}`}
-            role="tab"
-            type="button"
-            onClick={() => setActive(category)}
-          >
-            {category === active ? (
-              <motion.span
-                className="absolute inset-0 rounded-full bg-white/15"
-                layoutId="skills-active-tab"
-                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-              />
-            ) : null}
-            <span className="relative">{t(category)}</span>
-          </button>
-        ))}
+      <div className="relative z-10">
+        <TileLabel icon={LuLayers}>{tb('stack')}</TileLabel>
       </div>
 
+      {/* La máscara (sin rotar) funde los bordes; adentro, la pared inclinada y más ancha que la tarjeta */}
       <div
-        aria-labelledby={`skills-tab-${active}`}
-        className="flex flex-1 items-center"
-        id="skills-panel"
-        role="tabpanel"
+        aria-hidden
+        className="absolute inset-0 [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_86%,transparent),linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
       >
-        <AnimatePresence initial={false} mode="wait">
-          <motion.ul
-            key={active}
-            animate="show"
-            className="grid w-full grid-cols-4 gap-x-1 gap-y-4 sm:grid-cols-8 lg:grid-cols-3"
-            exit="hide"
-            initial="hide"
-            variants={{
-              show: { transition: { delayChildren: stagger(0.04) } },
-              hide: { transition: { delayChildren: stagger(0.015, { from: 'last' }) } },
-            }}
-          >
-            {CATEGORIES[active].map(({ name, Icon, color }) => (
-              <motion.li
-                key={name}
-                className="flex min-w-0 flex-col items-center gap-1.5"
-                title={name}
-                variants={{
-                  hide: { opacity: 0, y: 10, scale: 0.8, transition: { duration: 0.15 } },
-                  show: {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    transition: { type: 'spring', stiffness: 400, damping: 24 },
-                  },
-                }}
+        <div className="absolute -inset-x-1/4 inset-y-0 flex -rotate-[8deg] flex-col justify-center gap-3 pt-6">
+          {ORDER.map((category, index) => (
+            <div key={category} className="group/row flex overflow-visible">
+              <div
+                className="flex w-max can-hover:group-hover/row:[animation-play-state:paused] motion-safe:animate-marquee-x"
+                style={
+                  {
+                    '--marquee-duration': SPEED[category],
+                    animationDirection: index % 2 ? 'reverse' : 'normal',
+                  } as CSSProperties
+                }
               >
-                <span className="grid size-11 place-items-center rounded-2xl bg-black/30 ring-1 ring-white/10 xl:size-12">
-                  <Icon aria-hidden className="size-6" style={{ color }} />
-                </span>
-                <span className="w-full truncate text-center text-[10px] text-white/80 md:text-[11px]">
-                  {name}
-                </span>
-              </motion.li>
-            ))}
-          </motion.ul>
-        </AnimatePresence>
+                <Run label={t(category)} skills={CATEGORIES[category]} />
+                <Run label={t(category)} skills={CATEGORIES[category]} />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </motion.div>
+
+      <div className="sr-only">
+        {ORDER.map((category) => (
+          <ul key={category} aria-label={t(category)}>
+            {CATEGORIES[category].map(({ name }) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </Tile>
   )
 }

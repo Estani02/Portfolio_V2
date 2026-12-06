@@ -44,7 +44,8 @@ const LAYOUT = {
   wayla: 'row-span-2 lg:col-start-4 lg:row-start-2',
   contact: 'aspect-square lg:aspect-auto lg:col-start-4 lg:row-start-4',
   about: 'col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-3 lg:row-span-2',
-  stack: 'col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-3 lg:row-span-2',
+  stack:
+    'col-span-2 h-[22rem] sm:h-[23rem] lg:h-auto lg:col-span-1 lg:col-start-2 lg:row-start-3 lg:row-span-2',
   spotify: 'col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-3',
   weather: 'aspect-square lg:aspect-auto lg:col-start-3 lg:row-start-4',
   settings: 'aspect-square lg:aspect-auto lg:col-start-4 lg:row-start-5',

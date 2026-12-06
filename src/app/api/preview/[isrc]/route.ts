@@ -6,13 +6,13 @@ import { getDeezerPreview } from '@/lib/deezer'
  */
 export async function GET(_request: Request, { params }: RouteContext<'/api/preview/[isrc]'>) {
   const { isrc } = await params
-  // 5 minutos: bastante menos que lo que dura el link
-  const preview = await getDeezerPreview(isrc.toUpperCase(), 300)
+  // Siempre fresco: un link guardado en caché puede estar vencido
+  const preview = await getDeezerPreview(isrc.toUpperCase(), false)
 
   if (!preview) return new Response('Preview not found', { status: 404 })
 
   return new Response(null, {
     status: 302,
-    headers: { Location: preview, 'Cache-Control': 'public, max-age=300' },
+    headers: { Location: preview, 'Cache-Control': 'private, max-age=300' },
   })
 }

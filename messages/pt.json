@@ -91,8 +91,9 @@
     "tools": "Tools"
   },
   "spotify": {
-    "recently": "Ouvido Recentemente",
+    "recently": "Última faixa",
     "unavailable": "Indisponível",
+    "open": "Abrir no Spotify",
     "play": "Reproduzir prévia",
     "pause": "Pausar prévia",
     "cover_alt": "Capa de {name}"

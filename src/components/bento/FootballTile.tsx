@@ -80,7 +80,10 @@ function LastMatch({
   )
 }
 
-/** Próximo partido de Talleres; sin datos de la API muestra el modo "en producción" */
+/**
+ * Próximo partido de Talleres; sin datos de la API muestra el modo "en producción".
+ * Desde lg ocupa una sola celda: se esconde la foto de los jugadores y se achican los escudos.
+ */
 export default async function FootballTile({
   locale,
   className = '',
@@ -128,16 +131,16 @@ export default async function FootballTile({
       />
       <Image
         alt={t('players_alt')}
-        className="absolute -right-24 bottom-0 -z-10 hidden h-4/5 w-auto object-contain brightness-75 transition-transform duration-300 group-hover:scale-105 sm:block"
+        className="absolute -right-24 bottom-0 -z-10 hidden h-4/5 w-auto object-contain brightness-75 transition-transform duration-300 group-hover:scale-105 sm:block lg:hidden"
         sizes="30vw"
         src={players}
       />
       <TileLabel icon={FaFutbol}>{t('next_match')}</TileLabel>
-      <div className="flex flex-1 flex-col justify-center gap-2 sm:max-w-[70%]">
-        <div className="flex items-center justify-center gap-4 sm:gap-8">
+      <div className="flex flex-1 flex-col justify-center gap-2 sm:max-w-[70%] lg:max-w-none">
+        <div className="flex items-center justify-center gap-4 sm:gap-8 lg:gap-3 xl:gap-5">
           <Image
             alt={next.home.name}
-            className="size-12 object-contain md:size-14"
+            className="size-12 object-contain md:size-14 lg:size-12"
             height={80}
             src={next.home.logo}
             width={80}
@@ -152,7 +155,7 @@ export default async function FootballTile({
           )}
           <Image
             alt={next.away.name}
-            className="size-12 object-contain md:size-14"
+            className="size-12 object-contain md:size-14 lg:size-12"
             height={80}
             src={next.away.logo}
             width={80}
@@ -170,7 +173,7 @@ export default async function FootballTile({
         </div>
       </div>
       {last ? (
-        <div className="flex justify-center sm:max-w-[70%]">
+        <div className="flex justify-center sm:max-w-[70%] lg:max-w-none">
           <LastMatch liveLabel={t('live')} match={last} title={t('last_match')} />
         </div>
       ) : null}

@@ -6,6 +6,8 @@ export interface RecentTrack {
   url: string
   cover: string | null
   previewUrl: string | null
+  /** Cuándo la escuché (ISO 8601) */
+  playedAt: string
 }
 
 interface SpotifyTrack {
@@ -87,10 +89,11 @@ export async function getRecentTrack(): Promise<RecentTrack | null> {
       return null
     }
 
-    const data = (await res.json()) as { items?: { track: SpotifyTrack }[] }
-    const track = data.items?.[0]?.track
+    const data = (await res.json()) as { items?: { track: SpotifyTrack; played_at: string }[] }
+    const item = data.items?.[0]
 
-    if (!track) return null
+    if (!item) return null
+    const { track } = item
 
     return {
       name: track.name,
@@ -98,6 +101,7 @@ export async function getRecentTrack(): Promise<RecentTrack | null> {
       url: track.external_urls.spotify,
       cover: track.album.images[0]?.url ?? null,
       previewUrl: track.preview_url ?? (await getPreviewFromRapidApi(track.id)),
+      playedAt: item.played_at,
     }
   } catch (error) {
     console.error('Spotify: error inesperado', error)

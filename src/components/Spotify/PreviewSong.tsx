@@ -3,13 +3,15 @@
 import { useRef, useState } from 'react'
 import { BsPauseFill, BsPlayFill } from 'react-icons/bs'
 
-import { SongWaves } from './SongWaves/SongWaves'
-
+/**
+ * Botón para escuchar los 30 segundos de vista previa. Expone `data-playing` para que la tarjeta
+ * haga girar el disco mientras suena (con `group-has-[[data-playing=true]]`).
+ */
 export function PreviewSong({
   song,
   labels,
 }: {
-  song: string | null
+  song: string
   labels: { play: string; pause: string }
 }) {
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -37,30 +39,28 @@ export function PreviewSong({
   }
 
   return (
-    <div className="flex w-fit flex-row items-center pt-2">
-      {song ? (
-        <audio
-          ref={audioRef}
-          preload="none"
-          src={song}
-          onEnded={() => setIsPlaying(false)}
-          onPause={() => setIsPlaying(false)}
-        />
-      ) : null}
+    <>
+      <audio
+        ref={audioRef}
+        preload="none"
+        src={song}
+        onEnded={() => setIsPlaying(false)}
+        onPause={() => setIsPlaying(false)}
+      />
       <button
         aria-label={isPlaying ? labels.pause : labels.play}
-        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#1ed760] transition active:scale-90 disabled:cursor-not-allowed disabled:opacity-40"
-        disabled={!song}
+        aria-pressed={isPlaying}
+        className="relative z-10 grid size-9 shrink-0 place-items-center rounded-full bg-[#1ed760] text-black shadow-lg shadow-[#1ed760]/25 transition hover:scale-105 active:scale-95"
+        data-playing={isPlaying}
         type="button"
         onClick={() => void togglePlay()}
       >
         {isPlaying ? (
-          <BsPauseFill aria-hidden className="size-4 text-black" />
+          <BsPauseFill aria-hidden className="size-5" />
         ) : (
-          <BsPlayFill aria-hidden className="size-4 text-black" />
+          <BsPlayFill aria-hidden className="size-5 translate-x-px" />
         )}
       </button>
-      <SongWaves playing={isPlaying} />
-    </div>
+    </>
   )
 }

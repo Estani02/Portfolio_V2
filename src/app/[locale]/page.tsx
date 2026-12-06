@@ -29,12 +29,14 @@ export const revalidate = 60
     │             ├──────┬──────┤
     │             │ exp  │ wayla│
     ├──────┬──────┼──────┤      │
-    │ about│ stack│ spot │      │
-    │      │      ├──────┼──────┤
-    │      │      │ clima│ cont.│
-    ├──────┴──────┼──────┼──────┤
-    │ talleres    │ henry│ pref.│
-    └─────────────┴──────┴──────┘
+    │ about│ stack│ cont.│      │
+    │      │      ├──────┴──────┤
+    │      │      │ spotify     │
+    ├──────┼──────┼──────┬──────┤
+    │ tall.│ henry│ clima│ pref.│
+    └──────┴──────┴──────┴──────┘
+
+  Spotify va a dos columnas: en una sola no entran la portada, el disco y los controles.
 */
 const LAYOUT = {
   intro: 'col-span-2 min-h-[26rem] lg:min-h-0 lg:col-start-1 lg:row-start-1 lg:row-span-2',
@@ -42,15 +44,15 @@ const LAYOUT = {
     'col-span-2 aspect-[16/11] sm:aspect-[16/8] lg:aspect-auto lg:col-start-3 lg:row-start-1',
   experience: 'aspect-square lg:aspect-auto lg:col-start-3 lg:row-start-2',
   wayla: 'row-span-2 lg:col-start-4 lg:row-start-2',
-  contact: 'aspect-square lg:aspect-auto lg:col-start-4 lg:row-start-4',
+  contact: 'aspect-square lg:aspect-auto lg:col-start-3 lg:row-start-3',
   about: 'col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-3 lg:row-span-2',
   stack:
     'col-span-2 h-[22rem] sm:h-[23rem] lg:h-auto lg:col-span-1 lg:col-start-2 lg:row-start-3 lg:row-span-2',
-  spotify: 'col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-3',
-  weather: 'aspect-square lg:aspect-auto lg:col-start-3 lg:row-start-4',
+  spotify: 'col-span-2 lg:col-start-3 lg:row-start-4',
+  weather: 'aspect-square lg:aspect-auto lg:col-start-3 lg:row-start-5',
   settings: 'aspect-square lg:aspect-auto lg:col-start-4 lg:row-start-5',
-  football: 'col-span-2 min-h-56 lg:min-h-0 lg:col-start-1 lg:row-start-5',
-  certificate: 'col-span-2 min-h-48 lg:min-h-0 lg:col-span-1 lg:col-start-3 lg:row-start-5',
+  football: 'col-span-2 min-h-56 lg:min-h-0 lg:col-span-1 lg:col-start-1 lg:row-start-5',
+  certificate: 'col-span-2 min-h-48 lg:min-h-0 lg:col-span-1 lg:col-start-2 lg:row-start-5',
 }
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {

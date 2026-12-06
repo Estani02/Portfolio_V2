@@ -91,8 +91,9 @@
     "tools": "Tools"
   },
   "spotify": {
-    "recently": "Recently Played",
+    "recently": "Last played",
     "unavailable": "Not available",
+    "open": "Open in Spotify",
     "play": "Play preview",
     "pause": "Pause preview",
     "cover_alt": "Cover of {name}"

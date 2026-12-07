@@ -364,7 +364,7 @@ export default async function ServicesPage({ params }: Props) {
           {FAQ.map((key) => (
             <details
               key={key}
-              className="card group px-5 py-4 [&_summary::-webkit-details-marker]:hidden"
+              className="card accordion group px-5 py-4 [&_summary::-webkit-details-marker]:hidden"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">
                 {t(`faq.${key}.q`)}
@@ -373,7 +373,7 @@ export default async function ServicesPage({ params }: Props) {
                   className="size-5 shrink-0 text-white/60 transition-transform duration-300 group-open:rotate-45"
                 />
               </summary>
-              <p className="mt-3 text-white/75">{t(`faq.${key}.a`)}</p>
+              <p className="pt-3 text-white/75">{t(`faq.${key}.a`)}</p>
             </details>
           ))}
         </div>

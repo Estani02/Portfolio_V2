@@ -1,14 +1,15 @@
 {
   "metadata": {
     "title": "Estanislao Olmedo | Full Stack Developer",
-    "description": "Estanislao Olmedo, Software Engineer and Full Stack developer from Córdoba, Argentina. I build real-time platforms: web, mobile and backend."
+    "description": "Estanislao Olmedo, Software Engineer and Full Stack developer from Córdoba, Argentina. I build real-time platforms and custom software: web, mobile and backend."
   },
   "header": {
     "position": "Full Stack Developer",
     "tagline": "I build real-time web, mobile and backend products.",
     "current": "Software Engineer at Global Think",
     "cta_projects": "See projects",
-    "cta_contact": "Let's talk"
+    "cta_contact": "Let's talk",
+    "cta_services": "Need custom software?"
   },
   "bento": {
     "about": "About me",
@@ -144,11 +145,11 @@
     "done": "Arrived"
   },
   "services": {
-    "meta_title": "Custom software development",
-    "meta_description": "Sales, inventory and booking systems, apps and integrations built for your business. Estanislao Olmedo, full stack developer in Córdoba, Argentina.",
+    "meta_title": "Custom software development in Córdoba, Argentina",
+    "meta_description": "I build custom systems for your business: management, sales and inventory, bookings, apps and integrations. From Córdoba, Argentina, working remotely.",
     "back": "Go to portfolio",
     "eyebrow": "Custom development · Córdoba, Argentina",
-    "title": "<mark>Custom</mark> software for your business",
+    "title": "<mark>Custom</mark> software development for your business",
     "subtitle": "I design and build sales, inventory and booking systems and apps that fit the way you work. No loose spreadsheets, no tools that don't talk to each other.",
     "cta_meet": "Book a call",
     "cta_email": "Email me",
@@ -161,7 +162,7 @@
       "orders": "Orders and bookings arrive over WhatsApp and some get lost.",
       "tools": "You use three different tools that don't talk to each other."
     },
-    "services_title": "What I can build for your business",
+    "services_title": "Systems I build for your business",
     "items": {
       "management": {
         "title": "Management systems",

@@ -1,14 +1,15 @@
 {
   "metadata": {
     "title": "Estanislao Olmedo | Desenvolvedor Full Stack",
-    "description": "Estanislao Olmedo, Software Engineer e desenvolvedor Full Stack de Córdoba, Argentina. Construo plataformas em tempo real: web, mobile e backend."
+    "description": "Estanislao Olmedo, Software Engineer e desenvolvedor Full Stack de Córdoba, Argentina. Construo plataformas em tempo real e sistemas sob medida: web, mobile e backend."
   },
   "header": {
     "position": "Desenvolvedor Full Stack",
     "tagline": "Construo produtos web, mobile e backend em tempo real.",
     "current": "Software Engineer na Global Think",
     "cta_projects": "Ver projetos",
-    "cta_contact": "Vamos conversar"
+    "cta_contact": "Vamos conversar",
+    "cta_services": "Precisa de um sistema sob medida?"
   },
   "bento": {
     "about": "Sobre mim",
@@ -144,11 +145,11 @@
     "done": "Chegou ao destino"
   },
   "services": {
-    "meta_title": "Desenvolvimento de software sob medida",
-    "meta_description": "Sistemas de vendas, estoque e agendamentos, apps e integrações feitos sob medida para o seu negócio. Estanislao Olmedo, desenvolvedor full stack em Córdoba, Argentina.",
+    "meta_title": "Desenvolvimento de software sob medida em Córdoba",
+    "meta_description": "Desenvolvo sistemas sob medida para o seu negócio: gestão, vendas e estoque, agendamentos, apps e integrações. De Córdoba, Argentina, trabalhando remoto.",
     "back": "Ir para o portfólio",
     "eyebrow": "Desenvolvimento sob medida · Córdoba, Argentina",
-    "title": "Software <mark>sob medida</mark> para o seu negócio",
+    "title": "Desenvolvimento de software <mark>sob medida</mark> para o seu negócio",
     "subtitle": "Projeto e desenvolvo sistemas de vendas, estoque e agendamentos e apps pensados para o jeito que você trabalha. Sem planilhas soltas nem programas que não conversam entre si.",
     "cta_meet": "Agende uma conversa",
     "cta_email": "Me escreva",
@@ -161,7 +162,7 @@
       "orders": "Pedidos e agendamentos chegam pelo WhatsApp e alguns se perdem.",
       "tools": "Você usa três programas diferentes que não conversam entre si."
     },
-    "services_title": "O que posso fazer pelo seu negócio",
+    "services_title": "Sistemas que desenvolvo para o seu negócio",
     "items": {
       "management": {
         "title": "Sistemas de gestão",

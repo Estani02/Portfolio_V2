@@ -1,12 +1,13 @@
 import type { Locale } from '@/i18n/routing'
 
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import AboutTile from '@/components/bento/AboutTile'
 import BookflowTile from '@/components/bento/BookflowTile'
 import CertificateTile from '@/components/bento/CertificateTile'
 import ContactTile from '@/components/bento/ContactTile'
 import ExperienceTile from '@/components/bento/ExperienceTile'
+import { JsonLd, person } from '@/components/JsonLd'
 import IntroTile from '@/components/bento/IntroTile'
 import ProjectTile from '@/components/bento/ProjectTile'
 import { RideMap } from '@/components/bento/RideMap'
@@ -16,6 +17,7 @@ import StackTile from '@/components/bento/StackTile'
 import WeatherTile from '@/components/bento/WeatherTile'
 import { SpotlightGrid } from '@/components/motion/SpotlightGrid'
 import { PROJECTS } from '@/data/projects'
+import { SITE_URL } from '@/lib/site'
 
 // La página se regenera en segundo plano como mucho una vez por minuto (Spotify).
 // El clima y el fútbol tienen su propia caché más larga.
@@ -62,9 +64,23 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale)
 
   const [viajaya, wayla] = PROJECTS.filter((project) => project.featured)
+  const t = await getTranslations('header')
+  const structuredData = {
+    '@graph': [
+      person(t('position')),
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: 'Estanislao Olmedo',
+        url: SITE_URL,
+        inLanguage: ['es', 'en', 'pt'],
+      },
+    ],
+  }
 
   return (
     <main className="relative mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      <JsonLd data={structuredData} />
       <p className="absolute right-5 top-1 text-[10px] text-white/40 sm:right-7 lg:right-9 lg:top-3">
         BETA
       </p>

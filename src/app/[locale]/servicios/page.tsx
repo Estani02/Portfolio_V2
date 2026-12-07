@@ -20,13 +20,14 @@ import {
 } from 'react-icons/lu'
 import { MdOutlineRoute } from 'react-icons/md'
 
+import { ADDRESS, JsonLd, person, PERSON_ID } from '@/components/JsonLd'
 import { BookflowRegister } from '@/components/bento/BookflowRegister'
 import { RideMap } from '@/components/bento/RideMap'
 import { Tile, TileLabel } from '@/components/bento/Tile'
 import { SpotlightGrid } from '@/components/motion/SpotlightGrid'
 import { PROJECTS } from '@/data/projects'
 import { Link } from '@/i18n/navigation'
-import { careerYears, EMAIL, MEETING_URL, OG_IMAGE } from '@/lib/site'
+import { careerYears, EMAIL, MEETING_URL, OG_IMAGE, SITE_URL } from '@/lib/site'
 
 /*
   Página para ofrecer desarrollo a medida a comercios y empresas. Le habla al cliente (qué le
@@ -139,9 +140,52 @@ export default async function ServicesPage({ params }: Props) {
   const t = await getTranslations('services')
   const years = careerYears()
   const viajaya = PROJECTS.find((project) => project.id === 'viajaya')!
+  const url = `${SITE_URL}${PATHS[locale]}`
+
+  // Para Google: un servicio profesional en Córdoba con lo que ofrece, y las preguntas frecuentes
+  const structuredData = {
+    '@graph': [
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${url}#service`,
+        name: `${t('meta_title')} | Estanislao Olmedo`,
+        description: t('meta_description'),
+        url,
+        image: OG_IMAGE,
+        email: `mailto:${EMAIL}`,
+        inLanguage: locale,
+        address: ADDRESS,
+        areaServed: { '@type': 'Country', name: 'Argentina' },
+        founder: { '@id': PERSON_ID },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: t('services_title'),
+          itemListElement: SERVICES.map(([key]) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: t(`items.${key}.title`),
+              description: t(`items.${key}.text`),
+            },
+          })),
+        },
+      },
+      person('Software Engineer'),
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: FAQ.map((key) => ({
+          '@type': 'Question',
+          name: t(`faq.${key}.q`),
+          acceptedAnswer: { '@type': 'Answer', text: t(`faq.${key}.a`) },
+        })),
+      },
+    ],
+  }
 
   return (
     <main className="relative mx-auto flex w-full max-w-[1100px] flex-col gap-20 px-4 pb-16 pt-6 sm:px-6 md:gap-28 lg:px-8 lg:pt-8">
+      <JsonLd data={structuredData} />
       <nav className="flex items-center justify-between gap-4">
         <Link
           className="group flex items-center gap-2 text-sm font-bold text-white/70 transition-colors hover:text-white"

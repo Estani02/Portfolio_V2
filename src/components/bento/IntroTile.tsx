@@ -41,32 +41,47 @@ export default function IntroTile({ className = '' }: { className?: string }) {
         <p className="max-w-sm text-balance text-sm text-white/70 sm:text-base">{t('tagline')}</p>
       </div>
 
-      <div className="flex flex-wrap gap-3">
-        <Magnetic>
-          <Link
-            className="group flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-white/20 transition-shadow hover:shadow-white/40"
-            data-track="cta_click"
-            data-track-target="projects"
-            href="/projects"
-          >
-            {t('cta_projects')}
-            <BsArrowRight
-              aria-hidden
-              className="transition-transform duration-300 group-hover:translate-x-1"
-            />
-          </Link>
-        </Magnetic>
-        <Magnetic>
-          <a
-            className="flex items-center rounded-full border border-white/30 bg-white/5 px-5 py-2.5 text-sm font-bold transition-colors hover:bg-white/15"
-            data-track="contact_click"
-            data-track-location="intro"
-            data-track-method="email"
-            href={`mailto:${EMAIL}`}
-          >
-            {t('cta_contact')}
-          </a>
-        </Magnetic>
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-wrap gap-3">
+          <Magnetic>
+            <Link
+              className="group flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-white/20 transition-shadow hover:shadow-white/40"
+              data-track="cta_click"
+              data-track-target="projects"
+              href="/projects"
+            >
+              {t('cta_projects')}
+              <BsArrowRight
+                aria-hidden
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
+          </Magnetic>
+          <Magnetic>
+            <a
+              className="flex items-center rounded-full border border-white/30 bg-white/5 px-5 py-2.5 text-sm font-bold transition-colors hover:bg-white/15"
+              data-track="contact_click"
+              data-track-location="intro"
+              data-track-method="email"
+              href={`mailto:${EMAIL}`}
+            >
+              {t('cta_contact')}
+            </a>
+          </Magnetic>
+        </div>
+        {/* La página de servicios: para el que busca un sistema y no un perfil para contratar */}
+        <Link
+          className="group flex w-fit items-center gap-1.5 text-sm font-bold text-white/70 underline-offset-4 transition-colors hover:text-white hover:underline"
+          data-track="cta_click"
+          data-track-target="services"
+          href="/servicios"
+        >
+          {t('cta_services')}
+          <BsArrowRight
+            aria-hidden
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </Link>
       </div>
 
       {/* El escritorio animado del portfolio original, como detalle en la esquina */}

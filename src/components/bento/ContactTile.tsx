@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6'
 import { LuCalendar, LuMail, LuSend } from 'react-icons/lu'
 
-import { EMAIL, MEETING_URL } from '@/lib/site'
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, MEETING_URL } from '@/lib/site'
 
 import { Tile, TileLabel } from './Tile'
 
@@ -19,14 +19,14 @@ interface ContactLink {
 const LINKS: ContactLink[] = [
   {
     key: 'linkedin',
-    href: 'https://www.linkedin.com/in/estanislao-olmedo-208510247/',
+    href: LINKEDIN_URL,
     Icon: FaLinkedinIn,
     color: '#3d9be9',
     external: true,
   },
   {
     key: 'github',
-    href: 'https://github.com/Estani02',
+    href: GITHUB_URL,
     Icon: FaGithub,
     color: '#ffffff',
     external: true,

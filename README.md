@@ -84,8 +84,14 @@ Están todas en [`.env.example`](.env.example). Ninguna es obligatoria: si falta
 
 - **Spotify:** si la tarjeta dice "Sin señal de Spotify", el `SPOTIFY_REFRESH_TOKEN` probablemente expiró o fue revocado. Hay que generar uno nuevo con el flujo _Authorization Code_ de Spotify (scope `user-read-recently-played`) y actualizarlo en Vercel. La vista previa de 30 s sale de Deezer (Spotify ya no la da): `/api/preview/<isrc>` busca el mismo tema por ISRC y redirige al audio.
 - **Proyectos:** están en [`src/data/projects.ts`](src/data/projects.ts) (antes se leían de Firestore). Las capturas van en `src/assets/images/projects` y los textos de cada idioma en `messages/*.json`, dentro de `projects.items`.
-- **Página de servicios:** [`/servicios`](src/app/%5Blocale%5D/servicios/page.tsx) ofrece desarrollo a medida y no está enlazada desde el inicio. Los textos están en `messages/*.json`, dentro de `services`. El mail, la agenda y el año desde el que se cuentan los años de experiencia están en [`src/lib/site.ts`](src/lib/site.ts).
+- **Página de servicios:** [`/servicios`](src/app/%5Blocale%5D/servicios/page.tsx) ofrece desarrollo a medida; en el inicio la enlaza un link debajo de los botones de la presentación. Los textos están en `messages/*.json`, dentro de `services`. El mail, la agenda y el año desde el que se cuentan los años de experiencia están en [`src/lib/site.ts`](src/lib/site.ts).
 - **Mapa de ViajáYa:** las calles son del centro de Córdoba y salen de OpenStreetMap (© OpenStreetMap contributors, licencia ODbL; la tarjeta muestra la atribución). Están en [`src/data/cordoba-map.json`](src/data/cordoba-map.json); para regenerarlo o cambiar la zona (`BBOX`) se corre `node scripts/build-cordoba-map.mjs`.
+
+## 🔎 SEO
+
+- El dominio es `estaniolmedo.com` (`SITE_URL` en [`src/lib/site.ts`](src/lib/site.ts)): de ahí salen el canonical, los hreflang, el sitemap y robots. `estaniolmedo.vercel.app` redirige al dominio con un 308 ([`next.config.ts`](next.config.ts)).
+- Datos estructurados en [`src/components/JsonLd.tsx`](src/components/JsonLd.tsx): `Person` y `WebSite` en el inicio; `ProfessionalService` con los servicios y `FAQPage` en `/servicios`. Se validan con el [Rich Results Test](https://search.google.com/test/rich-results).
+- Después de un cambio de dominio o de una página nueva: enviar `https://estaniolmedo.com/sitemap.xml` en Google Search Console y pedir la indexación de `/servicios`.
 
 ## 📊 Google Analytics
 
@@ -96,7 +102,7 @@ Los eventos se declaran en el HTML con `data-track` y cada `data-track-*` pasa a
 | Evento             | Cuándo                                  | Parámetros                                      |
 | ------------------ | --------------------------------------- | ----------------------------------------------- |
 | `contact_click`    | LinkedIn, GitHub, mail o agenda         | `method`, `location` (ver abajo)                |
-| `cta_click`        | Botón "Ver proyectos"                   | `target`                                        |
+| `cta_click`        | "Ver proyectos" o el link a servicios   | `target` (`projects` / `services`)              |
 | `select_content`   | Tarjeta de ViajáYa o Wayla en el inicio | `content_type` (`project`), `content_id`        |
 | `project_visit`    | Ir al sitio de un proyecto              | `project`, `location` (`screenshot` / `button`) |
 | `change_language`  | ES / EN / PT                            | `language`                                      |
